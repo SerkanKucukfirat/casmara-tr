@@ -1,7 +1,8 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { focus, img, type Collection, type Device, type Faq, type ListingProduct, type Product } from '../content'
-import { splitWords } from './motion'
+import { reduced, splitWords } from './motion'
 
 // The wordmark (a vector trace of the brand file) and the swirl are drawn as CSS masks so they take the colour of the text around them.
 export function Logo({ tagline = false }: { tagline?: boolean }) {
@@ -215,19 +216,52 @@ export function CtaBand({ title, text, button, subject }: { title: ReactNode; te
   )
 }
 
-// A wide still with a play button; the full protocol film opens in a lightbox and only then starts loading.
-export function VideoFeature({ title = 'Golden Age Intense Treatment', text = 'Profesyonel uygulama protokolünü adım adım izleyin.' }: { title?: string; text?: string }) {
-  const [open, setOpen] = useState(false)
+// Decorative clip: loads and plays only while it is on screen, stays a still when motion is reduced.
+export function AutoVideo({ name }: { name: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || reduced()) return
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? void v.play().catch(() => {}) : v.pause()), { rootMargin: '10%' })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} src={`${import.meta.env.BASE_URL}video/${name}.mp4`} poster={img(`vk-${name}`)} muted loop playsInline preload="none" aria-hidden />
+}
+
+// The full protocol film; it starts loading only when opened.
+export function FilmLightbox({ open, onClose, title }: { open: boolean; onClose: () => void; title: string }) {
+  const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
+    const back = document.activeElement as HTMLElement | null
     document.documentElement.classList.add('locked')
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.dispatchEvent(new CustomEvent('scroll-lock', { detail: true }))
+    box.current?.querySelector('button')?.focus()
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', esc)
     return () => {
       document.documentElement.classList.remove('locked')
+      window.dispatchEvent(new CustomEvent('scroll-lock', { detail: false }))
       window.removeEventListener('keydown', esc)
+      back?.focus({ preventScroll: true })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
+  if (!open) return null
+  return createPortal(
+    <div className="lightbox" ref={box} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.target === e.currentTarget && onClose()}>
+      <video src={`${import.meta.env.BASE_URL}video/golden-age-protokol.mp4`} poster={img('vid-salon')} controls autoPlay playsInline />
+      <button className="lightbox-x" onClick={onClose} aria-label="Kapat">
+        ×
+      </button>
+    </div>,
+    document.body,
+  )
+}
+
+export function VideoFeature({ title = 'Golden Age Intense Treatment', text = 'Profesyonel uygulama protokolünü adım adım izleyin.' }: { title?: string; text?: string }) {
+  const [open, setOpen] = useState(false)
   return (
     <section className="vfeat">
       <div className="wrap">
@@ -244,14 +278,7 @@ export function VideoFeature({ title = 'Golden Age Intense Treatment', text = 'P
           </span>
         </button>
       </div>
-      {open && (
-        <div className="lightbox" role="dialog" aria-label={title} onClick={e => e.target === e.currentTarget && setOpen(false)}>
-          <video src={`${import.meta.env.BASE_URL}video/golden-age-protokol.mp4`} poster={img('vid-salon')} controls autoPlay playsInline />
-          <button className="lightbox-x" onClick={() => setOpen(false)} aria-label="Kapat">
-            ×
-          </button>
-        </div>
-      )}
+      <FilmLightbox open={open} onClose={() => setOpen(false)} title={title} />
     </section>
   )
 }

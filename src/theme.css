@@ -1,0 +1,181 @@
+/* The new identity: pearl ground, mask pink as the one loud colour, wine as ink.
+   Ysabeau is a humanist sans cut from the same tradition as the lettering on the Golden Age packs. */
+:root {
+  --ivory: #f8f1f3;
+  --paper: #f3e6ea;
+  --blush: #fbdde5;
+  --pink: #ee8ca6;
+  --rose: #c93f66;
+  --plum: #42091d;
+  --wine: #a5254c;
+  --ink: #42091d;
+  --muted: #7d5563;
+  --line: rgba(66, 9, 29, 0.16);
+  --serif: 'Ysabeau Variable', 'Optima', 'Candara', sans-serif;
+  --sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+body {
+  font-weight: 400;
+  overflow-x: clip;
+}
+/* on every element: the font shorthand resets it wherever it is used */
+*,
+*::before {
+  font-variant-numeric: lining-nums !important;
+}
+.display,
+.home h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.eyebrow {
+  font: 500 0.95rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eyebrow::before {
+  display: none;
+}
+
+/* buttons */
+.btn {
+  border-radius: 99px;
+  padding: 1.05rem 1.7rem;
+  font: 500 0.98rem/1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.btn::after {
+  background: var(--rose);
+  border-radius: 99px;
+}
+.btn:hover {
+  border-color: var(--rose);
+}
+.btn.light::after {
+  background: var(--pink);
+}
+.btn.light:hover {
+  border-color: var(--pink);
+}
+.link {
+  font: 500 1rem/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--wine);
+}
+
+/* header */
+.hdr.is-solid,
+.hdr.has-menu {
+  background: rgba(248, 241, 243, 0.92);
+}
+.hdr-nav {
+  font: 500 0.95rem/1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  gap: clamp(1.1rem, 2vw, 2.1rem);
+}
+.curtain {
+  background: var(--pink);
+}
+
+/* footer */
+.ftr {
+  background: var(--pink);
+  color: var(--plum);
+  padding-top: clamp(56px, 7vw, 110px);
+}
+.ftr-top {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+.ftr-top > p {
+  font: 300 clamp(1.7rem, 3vw, 2.9rem) / 1.12 var(--serif);
+  letter-spacing: -0.015em;
+  max-width: 17em;
+}
+.ftr-top form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+}
+.ftr-top input[type='email'] {
+  min-width: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--plum);
+  border-radius: 0;
+  padding: 0.6rem 0;
+  font-size: 1.05rem;
+}
+.ftr-top input::placeholder {
+  color: var(--plum);
+  opacity: 0.75;
+}
+.ftr-top label,
+.ftr-top form p {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.ftr-top label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.ftr-top input[type='checkbox'] {
+  accent-color: var(--plum);
+  margin: 0.25em 0 0;
+  flex: none;
+}
+.ftr h3 {
+  font: 600 0.98rem/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--plum);
+}
+.ftr-brand p,
+.ftr-ig,
+.ftr-grid > div:not(.ftr-brand) a,
+.ftr-contact p,
+.ftr-bottom {
+  color: var(--plum);
+}
+.ftr-brand p {
+  margin-top: 0;
+}
+.ftr-grid a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ftr > .logo {
+  width: calc(100% - var(--pad) * 2);
+  margin: 0 var(--pad);
+}
+.ftr-bottom {
+  border-top: 0;
+  font-size: 0.88rem;
+}
+@media (max-width: 800px) {
+  .ftr-top {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .ftr-top form {
+    grid-template-columns: 1fr;
+  }
+  .ftr-top .btn {
+    justify-self: start;
+  }
+}

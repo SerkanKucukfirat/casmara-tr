@@ -17,7 +17,10 @@ function useSmoothScroll() {
     const raf = (t: number) => lenis?.raf(t * 1000)
     gsap.ticker.add(raf)
     gsap.ticker.lagSmoothing(0)
+    const hold = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis?.stop() : lenis?.start())
+    window.addEventListener('scroll-lock', hold)
     return () => {
+      window.removeEventListener('scroll-lock', hold)
       gsap.ticker.remove(raf)
       lenis?.destroy()
       lenis = null
@@ -48,7 +51,6 @@ function Header() {
   const [mobile, setMobile] = useState(false)
   const [search, setSearch] = useState(false)
   const { pathname } = useLocation()
-  const home = pathname === '/'
 
   useEffect(() => {
     setMenu(null)
@@ -82,7 +84,7 @@ function Header() {
 
   return (
     <>
-      <header ref={ref} className={`hdr ${home ? 'on-hero' : ''} ${menu ? 'has-menu' : ''}`} onMouseLeave={close}>
+      <header ref={ref} className={`hdr ${menu ? 'has-menu' : ''}`} onMouseLeave={close}>
         <div className="hdr-bar">
           <button className={`burger ${mobile ? 'x' : ''}`} aria-label={mobile ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={mobile} onClick={() => setMobile(m => !m)}>
             <i />
@@ -285,39 +287,30 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 function Footer() {
+  // no newsletter service yet: the form prepares an e-mail, like the contact form
   const [sent, setSent] = useState(false)
   return (
     <footer className="ftr">
-      <section className="news">
-        <Monogram className="news-swirl" />
-        <div className="wrap news-in">
-          <p className="eyebrow light">Casmara bülten</p>
-          <h2 className="display">
-            Güzelliğin sırlarını <em>ilk siz</em> öğrenin
-          </h2>
-          <p className="news-text">Yeni ürünler, profesyonel cilt bakım önerileri ve özel kampanyalardan haberdar olmak için bültenimize abone olun.</p>
-          {sent ? (
-            <p className="news-ok">Teşekkürler — kaydınız alındı.</p>
-          ) : (
-            <form
-              className="news-form"
-              onSubmit={e => {
-                e.preventDefault()
-                setSent(true)
-              }}
-            >
-              <input type="email" required placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" />
-              <button className="btn light">Abone ol</button>
-              <label className="news-consent">
-                <input type="checkbox" required /> Kişisel verilerimin işlenmesini ve ticari elektronik ileti almayı kabul ediyorum.
-              </label>
-            </form>
-          )}
-        </div>
-      </section>
+      <div className="wrap ftr-top">
+        <p>Yeni ürünlerden ve profesyonel bakım önerilerinden haberdar olun.</p>
+        <form
+          onSubmit={e => {
+            e.preventDefault()
+            const mail = new FormData(e.currentTarget).get('email')
+            window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Casmara bülten kaydı')}&body=${encodeURIComponent(`Bülten kaydı için e-posta adresim: ${mail}`)}`
+            setSent(true)
+          }}
+        >
+          <input type="email" name="email" required placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" autoComplete="email" />
+          <button className="btn">Abone olun</button>
+          <label>
+            <input type="checkbox" required /> Kişisel verilerimin işlenmesini ve ticari elektronik ileti almayı kabul ediyorum.
+          </label>
+          {sent && <p role="status">E-posta uygulamanız açıldı. Kaydınız, mesajı gönderdiğinizde tamamlanır.</p>}
+        </form>
+      </div>
       <div className="wrap ftr-grid">
         <div className="ftr-brand">
-          <Logo tagline />
           <p>1974’ten bu yana Valencia’da geliştirilen profesyonel dermokozmetik. Türkiye’de {CONTACT.company} güvencesiyle.</p>
           <a className="ftr-ig" href={CONTACT.instagram} target="_blank" rel="noreferrer">
             @casmara.turkiye ↗
@@ -362,6 +355,7 @@ function Footer() {
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </div>
       </div>
+      <Logo />
       <div className="wrap ftr-bottom">
         <span>© {new Date().getFullYear()} Casmara Türkiye · {CONTACT.company}</span>
         <span>Cosmetics without limits</span>
