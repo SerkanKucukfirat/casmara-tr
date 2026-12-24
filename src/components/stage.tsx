@@ -52,6 +52,58 @@ export function driftBeads(el: HTMLElement) {
   return () => el.removeEventListener('pointermove', move)
 }
 
+// Pictures inside `area` turn towards the pointer and lean after it. How far depends on what the picture is:
+// a pack or a drop turns as an object, a photograph that fills its frame only slides behind it.
+type Reach = 'screen' | 'area'
+const POSE = {
+  pack: { x: 24, y: 14, lean: 4, yaw: 22, pitch: 9 },
+  card: { x: 12, y: 8, lean: 0, yaw: 9, pitch: 6 },
+  photo: { x: 16, y: 12, lean: 0, yaw: 0, pitch: 0 },
+}
+export function turn(area: HTMLElement, pics: HTMLElement[], kind: keyof typeof POSE | ((pic: HTMLElement) => keyof typeof POSE), reach: Reach = 'screen') {
+  if (!pics.length || !window.matchMedia('(hover: hover)').matches) return
+  const to = (target: HTMLElement, prop: string) => gsap.quickTo(target, prop, { duration: 0.9, ease: 'power3' })
+  const movers = pics.map(pic => {
+    const k = typeof kind === 'function' ? kind(pic) : kind
+    gsap.set(pic, k === 'photo' ? { scale: 1.12 } : { scale: 1, transformPerspective: 900 })
+    // GSAP switches the separate `scale` property off inline; the stylesheet still needs it for its own transitions
+    pic.style.scale = ''
+    return { p: POSE[k], x: to(pic, 'x'), y: to(pic, 'y'), lean: to(pic, 'rotation'), yaw: to(pic, 'rotationY'), pitch: to(pic, 'rotationX') }
+  })
+  const glass = gsap.utils.toArray<HTMLElement>('.bb-glass', area).map(g => to(g, 'rotation'))
+  const frame = pics[0].parentElement!
+  const pose = (dx: number, dy: number) => {
+    // small frames get small steps
+    const size = Math.min(1, frame.offsetWidth / 420)
+    movers.forEach(({ p, x, y, lean, yaw, pitch }) => {
+      x(dx * p.x * size)
+      y(dy * p.y * size)
+      if (!p.yaw) return
+      lean(dx * p.lean)
+      yaw(dx * p.yaw)
+      pitch(-dy * p.pitch)
+    })
+    glass.forEach(go => go(dx * 9))
+  }
+  const clamp = gsap.utils.clamp(-1, 1)
+  const move = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return
+    const r = frame.getBoundingClientRect()
+    const [w, h] = reach === 'screen' ? [window.innerWidth, window.innerHeight] : [r.width, r.height]
+    pose(clamp((e.clientX - r.left - r.width / 2) / (w / 2)), clamp((e.clientY - r.top - r.height / 2) / (h / 2)))
+  }
+  const rest = () => pose(0, 0)
+  area.addEventListener('pointermove', move)
+  area.addEventListener('pointerleave', rest)
+  return () => {
+    area.removeEventListener('pointermove', move)
+    area.removeEventListener('pointerleave', rest)
+  }
+}
+export const all = (...stops: (void | (() => void))[]) => () => stops.forEach(stop => stop?.())
+const pictures = (el: HTMLElement) => gsap.utils.toArray<HTMLElement>('.bb-in img', el)
+const bubbleKind = (pic: HTMLElement) => (pic.closest('.cover') ? 'photo' : 'pack')
+
 export const field = (hue: Hue) => ({ '--f': FIELDS[hue] }) as CSSProperties
 
 // A picture held inside a clear bubble of gel.
@@ -89,7 +141,7 @@ export function Stage({ crumbs, lines, text, scene, hue = scene?.hue ?? 'jel', a
     gsap.to('.st-line.b', { xPercent: 9, ease: 'none', scrollTrigger: st })
     if (scene) gsap.to('.st-pic', { yPercent: 16, scale: 1.14, ease: 'none', scrollTrigger: st })
     gsap.utils.toArray<HTMLElement>('.bead').forEach(b => gsap.to(b, { yPercent: -80 * Number(b.dataset.depth), ease: 'none', scrollTrigger: st }))
-    return driftBeads(el)
+    return all(driftBeads(el), turn(el, pictures(el), bubbleKind))
   })
   const long = Math.max(...lines.map(l => l?.length ?? 0))
   return (
@@ -175,20 +227,21 @@ export function RollIndex({ title, text, crumbs, items }: { title: string; text:
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    let stop: void | (() => void)
     const ctx = gsap.context(() => {
       const wide = window.matchMedia('(min-width: 901px)').matches
       const line = wide ? '56%' : '70%'
       gsap.utils.toArray<HTMLElement>('.rl-item').forEach((it, i) => ScrollTrigger.create({ trigger: it, start: `top ${line}`, end: `bottom ${line}`, onToggle: s => s.isActive && setAt(i) }))
       if (reduced()) return
+      stop = all(driftBeads(el), turn(el, pictures(el), bubbleKind))
       gsap
         .timeline({ delay: 0.2 })
         .fromTo('.rl-pic > .rl-stack', { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: 'elastic.out(1,0.75)' }, 0)
         .fromTo('.rl-head > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.1 }, 0.1)
         .fromTo('.bead > img', { scale: 0 }, { scale: 1, duration: 1.3, ease: 'elastic.out(1,0.7)', stagger: 0.08 }, 0.5)
     }, el)
-    const drift = reduced() ? undefined : driftBeads(el)
     return () => {
-      drift?.()
+      stop?.()
       ctx.revert()
     }
   }, [])
@@ -239,6 +292,7 @@ export function Phases({ title, steps, hue, image, mask }: { title: string; step
     gsap.utils
       .toArray<HTMLElement>('.bead')
       .forEach(b => gsap.fromTo(b, { yPercent: 90 * Number(b.dataset.depth) }, { yPercent: -120 * Number(b.dataset.depth), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }))
+    return turn(el, gsap.utils.toArray<HTMLElement>('.ph-pic', el), 'card')
   })
   const masked = mask && at === mask.at
   return (
@@ -308,6 +362,7 @@ export function Next({ to, label, title, scene, all }: { to: string; label: stri
   const ref = useRef<HTMLElement>(null)
   useScene(ref, el => {
     gsap.fromTo('.nx-pic', { yPercent: 34, rotation: 10 }, { yPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    return turn(el, pictures(el), bubbleKind)
   })
   return (
     <section className="nx" ref={ref} style={field(scene.hue)}>

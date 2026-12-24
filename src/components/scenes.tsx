@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { actName, bySlug, collections, img, milestones, phrase, section, type Collection } from '../content'
-import { Bead, useScene } from './stage'
+import { Bead, turn, useScene } from './stage'
 import { AutoVideo, FilmLightbox } from './ui'
 
 const golden = bySlug(collections, 'golden-age-intense-treatment') as Collection
@@ -23,6 +23,7 @@ export function Closer() {
       .fromTo('.cl-copy h3', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 4.4)
       .fromTo('.cl-ing', { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.35 }, 4.7)
       .to({}, { duration: 0.8 })
+    return turn(el, gsap.utils.toArray<HTMLElement>('.cl-bottle', el), 'pack')
   })
   return (
     <section className="closer" ref={ref} aria-label="Golden Age aktif içerikleri">
