@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { actives, cares, collections, concerns, posts, section } from '../content'
-import { useIntro } from '../components/motion'
-import { Arrow, PageHero } from '../components/ui'
+import { Stage } from '../components/stage'
+import { Arrow } from '../components/ui'
 
 type Hit = { to: string; type: string; title: string; text: string }
 
@@ -28,8 +28,6 @@ export default function Search() {
   const [params] = useSearchParams()
   const q = params.get('q') ?? ''
   const navigate = useNavigate()
-  const page = useRef<HTMLDivElement>(null)
-  useIntro(page, [q])
   const index = useMemo(buildIndex, [])
   const results = useMemo(() => {
     const words = fold(q).split(/\s+/).filter(Boolean)
@@ -47,8 +45,8 @@ export default function Search() {
     document.title = `Arama: ${q} — Casmara Türkiye`
   }, [q])
   return (
-    <div ref={page} key={q}>
-      <PageHero eyebrow="Arama" title={q ? `“${q}”` : 'Arama'} text={`${results.length} sonuç bulundu`} crumbs={[{ label: 'Arama' }]} />
+    <div key={q} className="inner">
+      <Stage crumbs={[{ label: 'Arama' }]} lines={[q ? `“${q}”` : 'Ne arıyorsunuz?']} text={q ? `${results.length} sonuç bulundu` : undefined} />
       <section className="section">
         <div className="wrap">
           <form

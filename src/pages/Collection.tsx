@@ -1,268 +1,109 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { Link, useParams } from 'react-router-dom'
-import { bySlug, collections, focus, img, ingredientImage, section, type Collection, type Device } from '../content'
-import { reduced, splitWords, useIntro, useReveal } from '../components/motion'
-import { Arrow, CollectionCard, Crumbs, CtaBand, Faqs, Marquee, Monogram, ProductCard, VideoFeature } from '../components/ui'
+import { SCENES, actName, bySlug, collections, img, phrase, section, type Collection, type Device, type Hue, type Ingredient } from '../content'
+import { useReveal } from '../components/motion'
+import { Packs } from '../components/packs'
+import { Closer, Protocol } from '../components/scenes'
+import { Ask, Facts, Lit, Next, Phases, Stage, field, useScene } from '../components/stage'
+import { Faqs, Marquee } from '../components/ui'
 import NotFound from './NotFound'
 
-function Hero({ c, eyebrow, title, subtitle, desc, benefits }: { c: Collection | Device; eyebrow: string; title: string; subtitle: string; desc: string[]; benefits: string[] }) {
+const CRUMB = { to: '/koleksiyonlar', label: 'Koleksiyonlar' }
+
+// The ingredients come up through the page like drops, each at its own pace.
+function Drops({ items, hue }: { items: Ingredient[]; hue: Hue }) {
+  const ref = useRef<HTMLElement>(null)
+  useScene(ref, el => {
+    gsap.utils
+      .toArray<HTMLElement>('.dr-pic')
+      .forEach((d, i) => gsap.fromTo(d, { y: 90 + (i % 3) * 70, scale: 0.55 }, { y: 0, scale: 1, ease: 'power1.out', scrollTrigger: { trigger: el.querySelector('ul'), start: 'top 100%', end: 'top 30%', scrub: 0.6 } }))
+  })
   return (
-    <section className="chero">
-      <Monogram className="chero-swirl" />
-      <div className="wrap chero-grid">
-        <div className="chero-copy">
-          <Crumbs items={[{ to: '/koleksiyonlar', label: 'Koleksiyonlar' }, { label: c.short }]} />
-          {eyebrow && <p className="eyebrow intro-up">{eyebrow}</p>}
-          <h1 className="display xl intro-words">{splitWords(title)}</h1>
-          {subtitle && <p className="chero-sub intro-up">{subtitle}</p>}
-          {desc.map(d => (
-            <p key={d.slice(0, 30)} className="lead intro-up">
-              {d}
-            </p>
+    <section className="dr" ref={ref} style={field(hue)}>
+      <div className="wrap">
+        <h2>İçinde ne var?</h2>
+        <ul className={`adet${items.length}`}>
+          {items.map(it => (
+            <li key={it.name}>
+              <span className="dr-pic">
+                <img src={img(it.image ?? `jel-${hue}`)} alt="" loading="lazy" />
+              </span>
+              <strong>{actName(it.name)}</strong>
+              {it.sub && <em>{it.sub}</em>}
+              <span>{it.desc}</span>
+            </li>
           ))}
-          {benefits.length > 0 && (
-            <ul className="benefits intro-up">
-              {benefits.map((b, n) => (
-                <li key={b}>
-                  <em>{String(n + 1).padStart(2, '0')}</em>
-                  {b}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className={`chero-img intro-img ${c.hero.startsWith('kit-') ? 'kit' : ''}`}>
-          <img src={img(c.hero)} alt={c.title} style={{ objectPosition: focus(c.hero) }} />
-        </div>
+        </ul>
       </div>
     </section>
   )
 }
 
-function Ingredients({ c }: { c: Collection }) {
-  const s = section(c, 'ingredients')
-  if (!s) return null
+function Effects({ title, items, hue }: { title: string; items: { title: string; text: string }[]; hue: Hue }) {
   return (
-    <section className="section ings">
+    <section className="ef" style={field(hue)}>
       <div className="wrap">
-        <div className="sec-head center">
-          <p className="eyebrow rv">Etkin içerikler</p>
-          <h2 className="display l rv">
-            Formülün <em>kalbinde</em>
-          </h2>
-        </div>
-        <div className={`ing-grid n${s.items.length} rv-stagger`}>
-          {s.items.map((it, n) => {
-            const pic = ingredientImage(c, n)
-            return (
-              <article key={it.name} className="ing">
-                {pic ? <img src={pic} alt="" loading="lazy" /> : <span className="ing-n">{String(n + 1).padStart(2, '0')}</span>}
-                <h3>{it.name}</h3>
-                {it.sub && <p className="ing-sub">{it.sub}</p>}
-                <p>{it.desc}</p>
-              </article>
-            )
-          })}
-        </div>
+        <h2>{title}</h2>
+        <Facts items={items} />
       </div>
     </section>
   )
 }
 
-// The protocol reads as a path: a line draws across while the phases light up in turn.
-function Protocol({ c }: { c: Collection }) {
-  const s = section(c, 'protocol')
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reduced()) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.proto-line i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 60%', scrub: true } })
-      gsap.fromTo(
-        '.step',
-        { opacity: 0.15, y: 30 },
-        { opacity: 1, y: 0, stagger: 0.25, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 60%', scrub: true } },
-      )
-    }, el)
-    return () => ctx.revert()
-  }, [c.slug])
-  if (!s) return null
-  return (
-    <section className="section proto">
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <p className="eyebrow rv">Kısa protokol</p>
-            <h2 className="display l rv">
-              Adım adım <em>profesyonel</em> uygulama
-            </h2>
-          </div>
-          <p className="sec-note rv">{s.steps.length} fazlı kabin bakımı</p>
-        </div>
-        <div className="proto-track" ref={ref}>
-          <div className="proto-line">
-            <i />
-          </div>
-          <ol className={`steps n${s.steps.length}`}>
-            {s.steps.map(st => (
-              <li key={st.n} className="step">
-                <span className="step-dot" />
-                <em>Faz {Number(st.n)}</em>
-                <h3>{st.title.toLocaleLowerCase('tr-TR')}</h3>
-                <p>{st.desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Products({ c }: { c: Collection }) {
-  const s = section(c, 'products')
-  if (!s) return null
-  const label = s.label?.toLocaleLowerCase('tr-TR') ?? 'ürünler'
-  return (
-    <section className="section prods">
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <p className="eyebrow rv">{label}</p>
-            <h2 className="display l rv">{label.includes('ev devam') ? <>Bakımı <em>evde</em> sürdürün</> : <>Koleksiyonu <em>tanıyın</em></>}</h2>
-          </div>
-        </div>
-        <div className={`pgrid n${Math.min(s.items.length, 4)} rv-stagger`}>
-          {s.items.map(p => (
-            <ProductCard key={p.name} p={p} accent={c.accent} alt={c.hero} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Effects({ c }: { c: Collection }) {
-  const s = section(c, 'effects')
-  if (!s) return null
-  return (
-    <section className="section effects">
-      <div className="wrap">
-        <p className="eyebrow rv">Koleksiyonun etki alanı</p>
-        <div className="eff-grid rv-stagger">
-          {s.items.map((e, n) => (
-            <div key={e.title}>
-              <em>{String(n + 1).padStart(2, '0')}</em>
-              <h3>{e.title}</h3>
-              <p>{e.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Wide({ c }: { c: Collection | Device }) {
-  const pics = [c.wide, ...('gallery' in c && c.gallery ? c.gallery : [])].filter(Boolean) as string[]
+// Photographs of the range drift sideways against the scroll.
+function Gallery({ pics }: { pics: string[] }) {
+  const ref = useRef<HTMLElement>(null)
+  useScene(ref, el => {
+    gsap.utils
+      .toArray<HTMLElement>('.gl img')
+      .forEach(p => gsap.fromTo(p, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 60%', scrub: true } }))
+  })
   if (!pics.length) return null
   return (
-    <section className="wide">
-      <div className={`wrap wide-grid n${Math.min(pics.length, 3)}`}>
-        {pics.slice(0, 3).map(p => (
-          <div key={p} className="wide-img rv-img">
-            <img src={img(p)} alt="" loading="lazy" />
-          </div>
-        ))}
-      </div>
+    <section className={`gl adet${pics.length}`} ref={ref}>
+      {pics.map(p => (
+        <span key={p}>
+          <img src={img(p)} alt="" loading="lazy" />
+        </span>
+      ))}
     </section>
   )
 }
 
-function Related({ c }: { c: Collection | Device }) {
-  const i = collections.findIndex(x => x.slug === c.slug)
-  const list = [1, 2, 3].map(k => collections[(i + k) % collections.length])
-  return (
-    <section className="section related">
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <p className="eyebrow rv">Diğer koleksiyonlar</p>
-            <h2 className="display l rv">
-              Keşfetmeye <em>devam edin</em>
-            </h2>
-          </div>
-          <Link to="/koleksiyonlar" className="link rv">
-            Tümü <Arrow />
-          </Link>
-        </div>
-        <div className="cgrid three rv-stagger">
-          {list.map(x => (
-            <CollectionCard key={x.slug} c={x} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+const nextOf = (c: Collection | Device) => {
+  const n = collections[(collections.indexOf(c) + 1) % collections.length]
+  return <Next to={`/koleksiyonlar/${n.slug}`} label="Sıradaki koleksiyon" title={n.short} scene={SCENES[n.slug]} all={{ to: '/koleksiyonlar', label: 'Tüm koleksiyonlar' }} />
 }
 
-function DeviceBody({ d }: { d: Device }) {
+function DevicePage({ d }: { d: Device }) {
+  const s = SCENES[d.slug]
   return (
     <>
-      <section className="section">
-        <div className="wrap dev-feats rv-stagger">
-          {d.features.map(([t, s], n) => (
-            <div key={t}>
-              <em>{String(n + 1).padStart(2, '0')}</em>
-              <h3>{t}</h3>
-              <p>{s}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="section effects">
+      <Stage crumbs={[CRUMB, { label: d.short }]} lines={s.lines} text={d.tagline} scene={s} alt={d.title}>
+        <Link to={`/iletisim?konu=${encodeURIComponent(d.title)}`} className="btn">
+          Bilgi alın
+        </Link>
+      </Stage>
+      <section className="say">
         <div className="wrap">
-          <p className="eyebrow rv">Etki alanı · göz çevresi faydaları</p>
-          <div className="eff-grid rv-stagger">
-            {d.effects.map(([t, s], n) => (
-              <div key={t}>
-                <em>{String(n + 1).padStart(2, '0')}</em>
-                <h3>{t}</h3>
-                <p>{s}</p>
-              </div>
-            ))}
-          </div>
+          <Lit text={d.desc} />
+          <Facts items={d.features.map(([title, text]) => ({ title, text }))} />
         </div>
       </section>
-      <section className="section">
-        <div className="wrap split">
+      <Phases title="Nasıl kullanılır?" steps={d.steps.map(t => ({ title: t }))} hue={s.hue} image="ct-glasses" />
+      <section className="read">
+        <div className="wrap">
+          <h2>Göz çevresine özel ilgi</h2>
           <div>
-            <p className="eyebrow rv">Ürün hakkında</p>
-            <h2 className="display l rv">
-              Göz çevresine <em>özel</em> ilgi
-            </h2>
             {d.about.map(p => (
-              <p key={p.slice(0, 20)} className="rv">
-                {p}
-              </p>
+              <p key={p.slice(0, 20)}>{p}</p>
             ))}
-          </div>
-          <div>
-            <p className="eyebrow rv">Nasıl kullanılır?</p>
-            <ol className="howto rv-stagger">
-              {d.steps.map((s, n) => (
-                <li key={s}>
-                  <em>{n + 1}</em>
-                  {s}
-                </li>
-              ))}
-            </ol>
-            <p className="note rv">{d.note}</p>
-            <p className="eyebrow rv" style={{ marginTop: '3rem' }}>
-              Kullanım alanları
+            <p>
+              <strong>{d.note}</strong>
             </p>
-            <div className="chips rv">
+            <h3>Kullanım alanları</h3>
+            <div className="chips">
               {d.uses.map(u => (
                 <span key={u} className="chip">
                   {u}
@@ -272,19 +113,77 @@ function DeviceBody({ d }: { d: Device }) {
           </div>
         </div>
       </section>
-      <CtaBand title={d.cta[0]} text={d.cta[1]} button={d.cta[2]} subject={d.title} />
-      <section className="section">
-        <div className="wrap faq-wrap">
-          <div>
-            <p className="eyebrow rv">Sıkça sorulan sorular</p>
-            <h2 className="display l rv">
-              Merak <em>edilenler</em>
-            </h2>
-          </div>
+      <Effects title="Göz çevresinde ne değişir?" items={d.effects.map(([title, text]) => ({ title, text }))} hue={s.hue} />
+      <section className="read">
+        <div className="wrap">
+          <h2>Merak edilenler</h2>
           <Faqs items={d.faqs} />
         </div>
       </section>
-      <Marquee items={['Elektronik bakım cihazı', 'Basınç masajı', 'Titreşimli masaj', 'Sıcak & soğuk uygulama', 'Rahatlatıcı müzik']} />
+      <Ask title={d.cta[0]} text={d.cta[1]} button="Detaylı bilgi alın" subject={d.title} hue={s.hue} />
+      {nextOf(d)}
+    </>
+  )
+}
+
+function TreatmentPage({ c }: { c: Collection }) {
+  const s = SCENES[c.slug]
+  const hero = section(c, 'hero')
+  const ingredients = section(c, 'ingredients')
+  const protocol = section(c, 'protocol')
+  const products = section(c, 'products')
+  const effects = section(c, 'effects')
+  const cta = section(c, 'cta')
+  const usp = section(c, 'usp')
+  const golden = c.slug === 'golden-age-intense-treatment'
+  const [first = '', ...rest] = hero?.desc ?? []
+  const sub = hero?.subtitle || c.tagline
+  const at = protocol?.steps.findIndex(x => x.title === 'MASKE') ?? -1
+  const kit = c.hero.startsWith('kit-') || !protocol ? c.hero : (c.wide ?? c.hero)
+  const pics = [c.wide, ...(c.gallery ?? [])].filter((p): p is string => !!p && ![s.image, s.mask, kit].includes(p)).slice(0, 3)
+  return (
+    <>
+      <Stage crumbs={[CRUMB, { label: c.short }]} lines={s.lines} text={sub} scene={s} alt={c.title}>
+        <Link to={`/iletisim?konu=${encodeURIComponent(c.title)}`} className="btn">
+          Bilgi alın
+        </Link>
+      </Stage>
+      <section className="say">
+        <div className="wrap">
+          <Lit text={first} />
+          {rest.map(t => (
+            <p className="say-more" key={t.slice(0, 20)}>
+              {t}
+            </p>
+          ))}
+          {!!hero?.benefits.length && <Facts items={hero.benefits.map(b => ({ title: b }))} />}
+        </div>
+      </section>
+      {golden ? (
+        <div className="scenes">
+          <Closer />
+          <Protocol />
+        </div>
+      ) : (
+        <>
+          {ingredients && <Drops items={ingredients.items} hue={s.hue} />}
+          {protocol && (
+            <Phases
+              title={`${protocol.steps.length} adımda kabin bakımı`}
+              steps={protocol.steps.map(x => ({ title: phrase(x.title), desc: x.desc }))}
+              hue={s.hue}
+              image={kit}
+              mask={s.mask && at >= 0 ? { image: s.mask, at } : undefined}
+            />
+          )}
+        </>
+      )}
+      {products && <Packs label={products.label} items={products.items} hue={s.hue} />}
+      {effects && <Effects title="Neyi destekler?" items={effects.items.map(e => ({ title: e.title, text: e.desc }))} hue={s.hue} />}
+      <Gallery pics={pics} />
+      {usp && <Marquee items={usp.items.map(phrase)} />}
+      {cta && <Ask title={cta.text} button="İletişime geçin" subject={c.title} hue={s.hue} />}
+      {nextOf(c)}
     </>
   )
 }
@@ -293,45 +192,14 @@ export default function CollectionPage() {
   const { slug } = useParams()
   const c = bySlug(collections, slug)
   const page = useRef<HTMLDivElement>(null)
-  useIntro(page, [slug])
   useReveal(page, [slug])
   useEffect(() => {
     if (c) document.title = `${c.title} — Casmara Türkiye`
   }, [c])
   if (!c) return <NotFound />
-
-  const style = { '--a': c.accent, '--t': c.tint } as CSSProperties
-  if (c.kind === 'device')
-    return (
-      <div ref={page} key={c.slug} className="cpage" style={style}>
-        <Hero c={c} eyebrow={c.eyebrow} title={c.title} subtitle={c.tagline} desc={[c.desc]} benefits={[]} />
-        <DeviceBody d={c} />
-        <Related c={c} />
-      </div>
-    )
-
-  const hero = section(c, 'hero')
-  const cta = section(c, 'cta')
-  const usp = section(c, 'usp')
   return (
-    <div ref={page} key={c.slug} className="cpage" style={style}>
-      <Hero
-        c={c}
-        eyebrow={hero?.eyebrow || 'Profesyonel bakım'}
-        title={c.title}
-        subtitle={hero?.subtitle || c.tagline}
-        desc={hero?.desc ?? []}
-        benefits={hero?.benefits ?? []}
-      />
-      <Ingredients c={c} />
-      <Wide c={c} />
-      <Protocol c={c} />
-      {c.slug === 'golden-age-intense-treatment' && <VideoFeature />}
-      <Products c={c} />
-      <Effects c={c} />
-      {cta && <CtaBand title={cta.text} button={cta.button} subject={c.title} />}
-      {usp && <Marquee items={usp.items} />}
-      <Related c={c} />
+    <div ref={page} key={c.slug} className="inner" style={field(SCENES[c.slug].hue)}>
+      {c.kind === 'device' ? <DevicePage d={c} /> : <TreatmentPage c={c} />}
     </div>
   )
 }

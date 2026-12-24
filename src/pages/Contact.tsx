@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CONTACT, collections } from '../content'
-import { useIntro, useReveal } from '../components/motion'
-import { Arrow, PageHero } from '../components/ui'
+import { useReveal } from '../components/motion'
+import { Stage } from '../components/stage'
+
+const FIELDS = { name: 'Ad Soyad', phone: 'Telefon', email: 'E-posta', type: 'Kim olarak', message: 'Mesaj' }
 
 // The form has no backend yet: it opens the visitor's mail app with everything filled in.
 export default function Contact() {
@@ -10,19 +12,17 @@ export default function Contact() {
   const subject = params.get('konu') ?? ''
   const page = useRef<HTMLDivElement>(null)
   const [sent, setSent] = useState(false)
-  useIntro(page)
   useReveal(page)
   useEffect(() => {
     document.title = 'İletişim — Casmara Türkiye'
   }, [])
   return (
-    <div ref={page}>
-      <PageHero
-        eyebrow="İletişim"
-        title="Profesyonel bakım için bize ulaşın"
-        text="Kabin protokolleri, eğitimler, bayilik ve ürünler hakkında bilgi almak için formu doldurun; ekibimiz en kısa sürede size dönsün."
+    <div ref={page} className="inner">
+      <Stage
         crumbs={[{ label: 'İletişim' }]}
-        image="advisor"
+        lines={['Casmara’yı', 'birlikte konuşalım']}
+        text="Kabin protokolleri, eğitimler, bayilik ve ürünler hakkında bilgi almak için formu doldurun; ekibimiz en kısa sürede size dönsün."
+        scene={{ hue: 'jel', image: 'hero-poster', fit: 'cover', pos: '50% 50%' }}
       />
       <section className="section">
         <div className="wrap contact">
@@ -55,7 +55,9 @@ export default function Contact() {
             onSubmit={e => {
               e.preventDefault()
               const f = new FormData(e.currentTarget)
-              const body = ['name', 'phone', 'email', 'type', 'message'].map(k => `${k}: ${f.get(k) ?? ''}`).join('\n')
+              const body = Object.entries(FIELDS)
+                .map(([k, label]) => `${label}: ${f.get(k) ?? ''}`)
+                .join('\n')
               window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Casmara web: ${f.get('topic')}`)}&body=${encodeURIComponent(body)}`
               setSent(true)
             }}
@@ -99,7 +101,7 @@ export default function Contact() {
               <input type="checkbox" required /> Kişisel verilerimin KVKK Aydınlatma Metni kapsamında işlenmesini kabul ediyorum.
             </label>
             <button className="btn">
-              Gönder <Arrow />
+              Gönder
             </button>
             {sent && <p className="form-ok">E-posta uygulamanız açıldı. Mesajınızı oradan gönderebilirsiniz.</p>}
           </form>

@@ -1,21 +1,18 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Arrow, Monogram } from '../components/ui'
+import { Stage } from '../components/stage'
 
 export default function NotFound() {
   useEffect(() => {
     document.title = 'Sayfa bulunamadı — Casmara Türkiye'
   }, [])
   return (
-    <section className="nf">
-      <Monogram className="nf-swirl" />
-      <div className="wrap">
-        <p className="eyebrow">404</p>
-        <h1 className="display xl">Aradığınız sayfa bulunamadı</h1>
-        <Link to="/" className="btn">
-          Ana sayfaya dön <Arrow />
+    <div className="inner">
+      <Stage crumbs={[{ label: 'Sayfa bulunamadı' }]} lines={['Bu sayfa', 'burada değil']} text="Adres değişmiş olabilir. Aradığınız ürünü koleksiyonlardan bulabilirsiniz." scene={{ hue: 'jel', image: 'vid-mask', fit: 'cover' }}>
+        <Link to="/koleksiyonlar" className="btn">
+          Koleksiyonlara gidin
         </Link>
-      </div>
-    </section>
+      </Stage>
+    </div>
   )
 }

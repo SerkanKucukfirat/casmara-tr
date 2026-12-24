@@ -1,8 +1,8 @@
 /* Home page scenes. Tall sections hold a sticky screen; Home.tsx drives what happens inside while they scroll. */
-.home {
+.scenes {
   --big: clamp(2.2rem, 4.6vw, 4.6rem);
 }
-.home h2 {
+.scenes h2 {
   font-size: var(--big);
   line-height: 1.04;
 }
@@ -244,7 +244,7 @@
   gap: clamp(1.6rem, 4vw, 4.5rem);
   margin-top: clamp(60px, 8vw, 130px);
 }
-.home .pr-cols h2 {
+.scenes .pr-cols h2 {
   font-size: clamp(1.4rem, 1.9vw, 1.85rem);
   font-weight: 400;
   margin-bottom: 0.7rem;
@@ -265,7 +265,7 @@
   overflow: clip;
   background: var(--ivory);
 }
-.home .cl-title {
+.scenes .cl-title {
   position: absolute;
   inset: 0;
   display: flex;
@@ -545,7 +545,7 @@
   text-align: center;
   color: var(--plum);
 }
-.home .years h2 {
+.scenes .years h2 {
   font-size: clamp(1.5rem, 2.4vw, 2.3rem);
 }
 .yr-num {
@@ -747,7 +747,7 @@
   overflow: clip;
   background: var(--ivory);
 }
-.home .hd-title {
+.scenes .hd-title {
   position: absolute;
   inset: 0;
   display: grid;
@@ -894,7 +894,7 @@
   .closer {
     height: 360vh;
   }
-  .home .cl-title {
+  .scenes .cl-title {
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
@@ -999,7 +999,7 @@
   }
 }
 @media (orientation: portrait) {
-  .home .hd-title {
+  .scenes .hd-title {
     grid-template-columns: 1fr;
     align-items: stretch;
     gap: 0;
@@ -1113,7 +1113,7 @@
     width: 44px;
     margin-bottom: 0.4rem;
   }
-  .home .cl-title {
+  .scenes .cl-title {
     flex-direction: row;
     align-items: center;
     font-size: 19vh;

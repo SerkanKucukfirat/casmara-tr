@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { bySlug, cares, concerns, focus, img, type Listing } from '../content'
-import { useIntro, useReveal } from '../components/motion'
-import { Arrow, Faqs, PageHero, ProductCard } from '../components/ui'
+import { useParams } from 'react-router-dom'
+import { LISTING_SCENES, bySlug, cares, concerns, type Listing } from '../content'
+import { useReveal } from '../components/motion'
+import { Tiles } from '../components/packs'
+import { Ask, Lit, Next, RollIndex, Stage, field } from '../components/stage'
+import { Faqs } from '../components/ui'
 import NotFound from './NotFound'
 
 const GROUPS = {
@@ -10,9 +12,10 @@ const GROUPS = {
     list: concerns,
     base: '/cilt-endiseleri',
     label: 'Cilt Endişeleri',
-    title: 'Cildinizin ihtiyacına göre bakım',
+    title: 'Cildiniz ne istiyor?',
     text: 'Atopik, kuru, yağlı ya da lekeli… Her cilt tipinin ihtiyacı farklıdır. Cildinizi tanıyın, size uygun Casmara bakımını keşfedin.',
-    image: 'hero-pink',
+    next: 'Sıradaki cilt tipi',
+    all: 'Tüm cilt endişeleri',
   },
   cares: {
     list: cares,
@@ -20,143 +23,86 @@ const GROUPS = {
     label: 'Cilt Bakımları',
     title: 'Günlük bakımın temel adımları',
     text: 'Temizleyicilerden serumlara, nemlendiricilerden göz çevresi bakımına: rutininizi tamamlayan Casmara ürünleri.',
-    image: 'cleanser-balancing',
+    next: 'Sıradaki bakım',
+    all: 'Tüm cilt bakımları',
   },
-} as const
+}
 
 type Group = keyof typeof GROUPS
 
-const PICS: Record<string, string> = {
-  'atopik-cilt': 'age-defense-pro',
-  'kuru-cilt': 'ocean-pro',
-  'yagli-cilt': 'shine-treatment',
-  'karma-cilt': 'goji-treatment',
-  'hassas-cilt': 'sensations-hydronutri',
-  'olgun-cilt': 'q10-treatment',
-  'akneye-egilimli-cilt': 'purifying-still',
-  'lekeli-cilt': 'nacar-treatment',
-  'goz-cevresi-bakimi': 'eye-retail',
-  'nemlendirici-yuz-kremleri': 'marine-fresh',
-  'besleyici-yuz-kremleri': 'q10-pack',
-  'yuz-temizleyicileri': 'cleanser-deep',
-  serumlar: 'serum-lightening',
-}
-
 export function ListingIndex({ group }: { group: Group }) {
   const g = GROUPS[group]
-  const page = useRef<HTMLDivElement>(null)
-  useIntro(page, [group])
-  useReveal(page, [group])
   useEffect(() => {
     document.title = `${g.label} — Casmara Türkiye`
   }, [g])
   return (
-    <div ref={page} key={group}>
-      <PageHero eyebrow={g.label} title={g.title} text={g.text} crumbs={[{ label: g.label }]} image={g.image} />
-      <section className="section">
-        <div className="wrap lgrid rv-stagger">
-          {(g.list as readonly Listing[]).map((l, n) => (
-            <Link key={l.slug} to={`${g.base}/${l.slug}`} className="lcard">
-              <div className="lcard-img">
-                <img src={img(PICS[l.slug])} alt="" loading="lazy" style={{ objectPosition: focus(PICS[l.slug]) }} />
-              </div>
-              <em>{String(n + 1).padStart(2, '0')}</em>
-              <h2>{l.title}</h2>
-              <p>{l.tagline}</p>
-              <span className="link">
-                İncele <Arrow />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+    <div className="inner" key={group}>
+      <RollIndex title={g.title} text={g.text} crumbs={[{ label: g.label }]} items={g.list.map(l => ({ to: `${g.base}/${l.slug}`, title: l.title, text: l.tagline, scene: LISTING_SCENES[l.slug] }))} />
     </div>
   )
 }
 
+// "Kuru Ciltler İçin Yüz Kremleri" breaks after "İçin", shorter headings after their first half.
+const breakTitle = (t: string): [string, string?] => {
+  const w = t.split(' ')
+  const i = w.indexOf('İçin')
+  const at = i > 0 ? i + 1 : Math.ceil(w.length / 2)
+  return [w.slice(0, at).join(' '), w.slice(at).join(' ') || undefined]
+}
+
+const ORDER = ['Temizleyiciler', 'Serumlar', 'Kremler', 'Göz Çevresi']
+
 export function ListingPage({ group }: { group: Group }) {
   const g = GROUPS[group]
   const { slug } = useParams()
-  const l = bySlug(g.list as readonly Listing[] as Listing[], slug)
+  const l = bySlug<Listing>(g.list, slug)
   const page = useRef<HTMLDivElement>(null)
-  useIntro(page, [slug])
   useReveal(page, [slug])
   useEffect(() => {
     if (l) document.title = `${l.heading} — Casmara Türkiye`
   }, [l])
   if (!l) return <NotFound />
 
-  // products are grouped by their role in the routine, in a fixed order
-  const order = ['Temizleyiciler', 'Serumlar', 'Kremler', 'Göz Çevresi']
-  const kinds = [...new Set(l.products.map(p => p.kind))].sort((a, b) => order.indexOf(a) - order.indexOf(b))
-  const others = (g.list as readonly Listing[]).filter(x => x.slug !== l.slug)
-
+  const scene = LISTING_SCENES[l.slug]
+  const kinds = [...new Set(l.products.map(p => p.kind))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))
+  const next = g.list[(g.list.indexOf(l) + 1) % g.list.length]
   return (
-    <div ref={page} key={l.slug}>
-      <PageHero
-        eyebrow={l.title}
-        title={l.heading}
-        text={l.tagline}
-        crumbs={[{ to: g.base, label: g.label }, { label: l.title }]}
-        image={PICS[l.slug]}
-      />
-      <section className="section">
-        <div className="wrap intro-split">
-          <p className="eyebrow rv">{l.title} hakkında</p>
-          <p className="display m rv">{l.intro}</p>
+    <div ref={page} key={l.slug} className="inner" style={field(scene.hue)}>
+      <Stage crumbs={[{ to: g.base, label: g.label }, { label: l.title }]} lines={breakTitle(l.heading)} text={l.tagline} scene={scene} />
+      <section className="say">
+        <div className="wrap">
+          <Lit text={l.intro} />
         </div>
       </section>
       {kinds.map(k => (
-        <section key={k} className="section tight">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 className="display m rv">{k}</h2>
-              <span className="rv-line hair" />
-            </div>
-            <div className="pgrid n4 rv-stagger">
-              {l.products
-                .filter(p => p.kind === k)
-                .map(p => (
-                  <ProductCard key={p.name} p={{ ...p, kind: '' }} to={p.collection ? `/koleksiyonlar/${p.collection}` : null} />
-                ))}
-            </div>
+        <section className="kind" key={k}>
+          <div className="wrap kind-row">
+            <h2>{k}</h2>
+            <Tiles items={l.products.filter(p => p.kind === k)} hue={scene.hue} />
           </div>
         </section>
       ))}
       {l.extra && (
-        <section className="section extra">
-          <div className="wrap extra-in rv">
-            <p className="eyebrow">{l.extra.subtitle}</p>
-            <h2 className="display l">{l.extra.title}</h2>
-            <p>{l.extra.text}</p>
+        <section className="tip" style={field(scene.hue)}>
+          <div className="wrap">
+            <h2>{l.extra.title}</h2>
+            <div>
+              <p className="tip-sub">{l.extra.subtitle}</p>
+              <p>{l.extra.text}</p>
+            </div>
           </div>
         </section>
       )}
       {l.faqs.length > 0 && (
-        <section className="section">
-          <div className="wrap faq-wrap">
-            <div>
-              <p className="eyebrow rv">Sıkça sorulan sorular</p>
-              <h2 className="display l rv">
-                Merak <em>edilenler</em>
-              </h2>
-            </div>
+        <section className="read">
+          <div className="wrap">
+            <h2>Merak edilenler</h2>
             <Faqs items={l.faqs} />
           </div>
         </section>
       )}
-      <section className="section tight">
-        <div className="wrap">
-          <p className="eyebrow rv">Diğer {g.label.toLocaleLowerCase('tr-TR')}</p>
-          <div className="chips rv">
-            {others.map(o => (
-              <Link key={o.slug} to={`${g.base}/${o.slug}`} className="chip">
-                {o.title}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Ask title="Hangi ürünün size uygun olduğundan emin değil misiniz?" button="Bize sorun" hue={scene.hue} />
+      <Next to={`${g.base}/${next.slug}`} label={g.next} title={next.title} scene={LISTING_SCENES[next.slug]} all={{ to: g.base, label: g.all }} />
     </div>
   )
 }

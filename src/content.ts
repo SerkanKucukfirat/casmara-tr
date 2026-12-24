@@ -136,3 +136,90 @@ export const featured = [
   { name: 'Purifying Cleanser', tab: 'Temizleyiciler', slug: 'purifying-beautyplan-treatment', image: 'purifying-cleanser', alt: 'purifying-still' },
   { name: 'Eye Contour', tab: 'Kremler', slug: 'eye-perfection-beautyplan-treatment', image: 'eye-retail', alt: 'eye-pro' },
 ]
+
+// ---------- the look of the scenes: every treatment brings the colour of its own mask ----------
+export const FIELDS = {
+  jel: '#ee8ca6',
+  golden: '#e79aa0',
+  infinity: '#c493c6',
+  goji: '#ee7a68',
+  sensations: '#efb14d',
+  rgnerin: '#ada0e2',
+  agedefense: '#dcb99c',
+  ocean: '#76c1d3',
+  shine: '#b3b8c2',
+  nacar: '#d8c3a2',
+  q10: '#e9bb52',
+  purifying: '#8bccaa',
+  retinol: '#c67faa',
+  eye: '#aebad0',
+  serum: '#ae8ce0',
+  temizleme: '#a2d2b2',
+  peeling: '#dba271',
+  maske: '#e8be3f',
+  gozluk: '#e6b0a0',
+} as const
+export type Hue = keyof typeof FIELDS
+export type Fit = 'pack' | 'cover' | 'drop'
+export type Scene = { hue: Hue; image: string; fit: Fit; pos?: string }
+
+// `lines`: how the long name breaks over the hero; `mask`: the picture that shows the mask of this treatment on a face
+export const SCENES: Record<string, Scene & { lines: [string, string?]; mask?: string }> = {
+  'golden-age-intense-treatment': { hue: 'golden', image: 'golden-cream', fit: 'pack', lines: ['Golden Age', 'Intense Treatment'] },
+  'infinity-treatment': { hue: 'infinity', image: 'infinity-cream', fit: 'pack', lines: ['Infinity', 'Treatment'], mask: 'infinity-pro' },
+  'goji-treatment': { hue: 'goji', image: 'ct-goji-nutri', fit: 'pack', lines: ['Goji', 'Treatment'], mask: 'goji-treatment' },
+  'skin-sensations-treatment': { hue: 'sensations', image: 'sensations-shot', fit: 'pack', lines: ['Skin Sensations', 'Treatment'] },
+  'rgnerin-treatment': { hue: 'rgnerin', image: 'hq-rg-hydronutri', fit: 'pack', lines: ['RGnerin', 'Treatment'], mask: 'rgnerin-treatment' },
+  'age-defense-treatment': { hue: 'agedefense', image: 'hq-agedef', fit: 'pack', lines: ['Age Defense', 'Treatment'], mask: 'age-defense-pro' },
+  'ocean-miracle-treatment': { hue: 'ocean', image: 'hq-marine-rich', fit: 'pack', lines: ['Ocean Miracle', 'Treatment'], mask: 'ocean-pro' },
+  'shine-stop-beautyplan-treatment': { hue: 'shine', image: 'ct-shine-matte', fit: 'pack', lines: ['Shine Stop', 'Beautyplan Treatment'], mask: 'shine-treatment' },
+  'advanced-nacar-treatment': { hue: 'nacar', image: 'ct-clar-cream', fit: 'pack', lines: ['Advanced Nácar', 'Treatment'], mask: 'nacar-treatment' },
+  'q10-rescue-nutri-treatment': { hue: 'q10', image: 'q10-pack', fit: 'pack', lines: ['Q10 Rescue', 'Nutri Treatment'], mask: 'q10-treatment' },
+  'purifying-beautyplan-treatment': { hue: 'purifying', image: 'ct-oxy-nour', fit: 'pack', lines: ['Purifying', 'Beautyplan Treatment'] },
+  'retinol-proage-treatment': { hue: 'retinol', image: 'cat-p-retinol-20', fit: 'pack', lines: ['Retinol Proage', 'Treatment'] },
+  'eye-perfection-beautyplan-treatment': { hue: 'eye', image: 'eye-retail', fit: 'pack', lines: ['Eye Perfection', 'Beautyplan Treatment'], mask: 'eye-pro' },
+  'super-konsantre-serumlar': { hue: 'serum', image: 'hq-powerlift', fit: 'pack', lines: ['Süper Konsantre', 'Serumlar'] },
+  'temizleme-serisi': { hue: 'temizleme', image: 'cleanser-deep', fit: 'pack', lines: ['Temizleme', 'Serisi'] },
+  'profesyonel-kimyasal-peeling': { hue: 'peeling', image: 'peel-case', fit: 'pack', lines: ['Profesyonel', 'Kimyasal Peeling'] },
+  'algae-peel-off-maske-koleksiyonu': { hue: 'maske', image: 'gold-mask-model', fit: 'cover', pos: '58% 50%', lines: ['Algae Peel-Off', 'Maske Koleksiyonu'] },
+  'masaj-gozlugu': { hue: 'gozluk', image: 'ct-glasses', fit: 'cover', pos: '60% 20%', lines: ['Masaj', 'Gözlüğü'] },
+}
+
+export const LISTING_SCENES: Record<string, Scene> = {
+  'atopik-cilt': { hue: 'jel', image: 'stock-concerns', fit: 'cover', pos: '50% 38%' },
+  'kuru-cilt': { hue: 'ocean', image: 'vid-massage', fit: 'cover', pos: '50% 45%' },
+  'yagli-cilt': { hue: 'purifying', image: 'cat-glasses-model', fit: 'cover', pos: '50% 38%' },
+  'karma-cilt': { hue: 'sensations', image: 'gold-mask-model', fit: 'cover', pos: '58% 50%' },
+  'hassas-cilt': { hue: 'golden', image: 'hero-pink', fit: 'cover', pos: '20% 40%' },
+  'olgun-cilt': { hue: 'q10', image: 'q10-banner', fit: 'cover', pos: '14% 50%' },
+  'akneye-egilimli-cilt': { hue: 'temizleme', image: 'advisor', fit: 'cover', pos: '92% 50%' },
+  'lekeli-cilt': { hue: 'rgnerin', image: 'rgnerin-banner', fit: 'cover', pos: '84% 50%' },
+  'goz-cevresi-bakimi': { hue: 'eye', image: 'eye-banner', fit: 'cover', pos: '18% 50%' },
+  'nemlendirici-yuz-kremleri': { hue: 'ocean', image: 'hq-hydro-firming', fit: 'pack' },
+  'besleyici-yuz-kremleri': { hue: 'q10', image: 'q10-pack', fit: 'pack' },
+  'yuz-temizleyicileri': { hue: 'temizleme', image: 'cleanser-balancing', fit: 'pack' },
+  serumlar: { hue: 'serum', image: 'hq-powerlift', fit: 'pack' },
+}
+const ACTIVE_HUES: Hue[] = ['ocean', 'golden', 'q10', 'goji', 'purifying', 'sensations', 'jel', 'nacar', 'golden', 'retinol', 'rgnerin', 'agedefense', 'sensations', 'eye', 'infinity']
+export const activeHue = (a: Active) => ACTIVE_HUES[actives.indexOf(a) % ACTIVE_HUES.length]
+
+// ---------- the catalogue writes many labels in capitals; these bring them back to reading case ----------
+const KEEP = /^(SPF|GPS|SMS|GS|Q10|24K|C8G|C)$/
+const up = (w: string) => w.charAt(0).toLocaleUpperCase('en') + w.slice(1)
+const latin = (w: string) => (KEEP.test(w) ? w : w.replace(/İ/g, 'I').toLowerCase().replace(/(^|[-+(/])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()))
+const SPELT: Record<string, string> = { 'HYALFIRM®': 'HyalFirm®', 'YENİ GENÇLİK': 'Yeni Gençlik', 'B-TECH KOMPLEKSİ': 'B-Tech Kompleksi' }
+
+export const actName = (s: string) => SPELT[s] ?? (s === s.toLocaleUpperCase('tr') || s === s.toUpperCase() ? s.split(' ').map(latin).join(' ') : s)
+
+const FOREIGN = /^(GROWTH|FACTOR|TECHNOLOGY|SENOLYTIC|ALGAE|PEEL-OFF|PURE|RETINOL|RETI-BOOST|SMART|MARINE|PRO|PREBIOTIC|COMPLEX|ANTI-AGING)$/
+export const phrase = (s: string) => {
+  const t = s
+    .split(' ')
+    .map(w => {
+      if (KEEP.test(w)) return w
+      if (FOREIGN.test(w)) return latin(w)
+      return /^(PREMIUM|PEELING)$/.test(w) ? w.toLowerCase() : w.toLocaleLowerCase('tr')
+    })
+    .join(' ')
+  return /^i/.test(t) && s.startsWith('İ') ? `İ${t.slice(1)}` : up(t)
+}

@@ -1,24 +1,20 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { bySlug, policies } from '../content'
-import { useIntro, useReveal } from '../components/motion'
-import { PageHero } from '../components/ui'
+import { Stage } from '../components/stage'
 import { Blocks } from './Blog'
 import NotFound from './NotFound'
 
 export default function PolicyPage() {
   const { slug } = useParams()
   const p = bySlug(policies, slug)
-  const page = useRef<HTMLDivElement>(null)
-  useIntro(page, [slug])
-  useReveal(page, [slug])
   useEffect(() => {
     if (p) document.title = `${p.title} — Casmara Türkiye`
   }, [p])
   if (!p) return <NotFound />
   return (
-    <div ref={page} key={p.slug}>
-      <PageHero eyebrow="Politikalarımız" title={p.title} crumbs={[{ label: 'Kurumsal' }, { label: p.title }]} />
+    <div key={p.slug} className="inner">
+      <Stage crumbs={[{ label: 'Kurumsal' }, { label: p.title }]} lines={[p.title]} />
       <section className="section">
         <div className="wrap policy">
           <aside className="policy-nav">

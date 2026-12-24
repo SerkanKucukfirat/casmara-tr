@@ -51,30 +51,3 @@ export function useReveal(scope: RefObject<HTMLElement | null>, deps: Dependency
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 }
-
-// Large headings come in line by line: each word rises from behind a mask.
-export function splitWords(text: string) {
-  return text.split(' ').flatMap((w, i) => [
-    <span className="w" key={i}>
-      <span>{w}</span>
-    </span>,
-    ' ',
-  ])
-}
-
-// First-screen choreography for page heroes: words rise, copy fades up, picture unveils.
-export function useIntro(scope: RefObject<HTMLElement | null>, deps: DependencyList = []) {
-  useEffect(() => {
-    const root = scope.current
-    if (!root || reduced()) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.25 })
-      tl.from('.intro-words .w > span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.06 })
-        .from('.intro-up', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.15)
-        .fromTo('.intro-img', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0)
-        .from('.intro-img img', { scale: 1.25, duration: 2.4, ease: 'expo.out' }, 0.2)
-    }, root)
-    return () => ctx.revert()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps)
-}

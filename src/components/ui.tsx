@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { focus, img, type Collection, type Device, type Faq, type ListingProduct, type Product } from '../content'
-import { reduced, splitWords } from './motion'
+import { img, type Faq } from '../content'
+import { reduced } from './motion'
 
 // The wordmark (a vector trace of the brand file) and the swirl are drawn as CSS masks so they take the colour of the text around them.
 export function Logo({ tagline = false }: { tagline?: boolean }) {
@@ -36,129 +36,11 @@ export function Crumbs({ items }: { items: { to?: string; label: string }[] }) {
   )
 }
 
-// Inner page hero: soft tinted band, monogram watermark, heading rising word by word.
-export function PageHero({
-  eyebrow,
-  title,
-  text,
-  crumbs,
-  image,
-  tint,
-}: {
-  eyebrow: string
-  title: string
-  text?: string
-  crumbs: { to?: string; label: string }[]
-  image?: string
-  tint?: string
-}) {
-  return (
-    <section className={`phero ${image ? 'has-img' : ''}`} style={tint ? ({ '--tint': tint } as CSSProperties) : undefined}>
-      <Monogram className="phero-swirl" />
-      <div className="wrap phero-in">
-        <div className="phero-copy">
-          <Crumbs items={crumbs} />
-          <p className="eyebrow intro-up">{eyebrow}</p>
-          <h1 className="display xl intro-words">{splitWords(title)}</h1>
-          {text && <p className="lead intro-up">{text}</p>}
-        </div>
-        {image && (
-          <div className="phero-img intro-img">
-            <img src={img(image)} alt="" style={{ objectPosition: focus(image) }} />
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
 export function Arrow() {
   return (
     <svg className="arrow" viewBox="0 0 24 12" aria-hidden>
       <path d="M0 6h22M17 1l5 5-5 5" />
     </svg>
-  )
-}
-
-export function CollectionCard({ c, index }: { c: Collection | Device; index?: number }) {
-  return (
-    <Link to={`/koleksiyonlar/${c.slug}`} className="ccard" style={{ '--a': c.accent, '--t': c.tint } as CSSProperties}>
-      <div className="ccard-img">
-        <img src={img(c.card)} alt={c.title} loading="lazy" style={{ objectPosition: focus(c.card) }} />
-        {c.hero !== c.card && <img className="ccard-alt" src={img(c.hero)} alt="" loading="lazy" style={{ objectPosition: focus(c.hero) }} />}
-        <span className="ccard-hover">
-          <span>{c.tagline}</span>
-          <span className="ccard-btn">
-            Koleksiyonu keşfet <Arrow />
-          </span>
-        </span>
-      </div>
-      <div className="ccard-copy">
-        {index !== undefined && <span className="ccard-n">{String(index + 1).padStart(2, '0')}</span>}
-        <strong>{c.short}</strong>
-        <span className="ccard-tag">{c.tagline}</span>
-        <span className="ccard-go">
-          Keşfet <Arrow />
-        </span>
-      </div>
-    </Link>
-  )
-}
-
-// A product without its own photo gets a quiet, typographic tile instead of a stand-in picture.
-export function ProductVisual({ image, name, accent, alt }: { image?: string | null; name: string; accent?: string; alt?: string }) {
-  if (image)
-    return (
-      <div className="pv">
-        <img src={img(image)} alt={name} loading="lazy" />
-        {alt && <img className="pv-alt" src={img(alt)} alt="" loading="lazy" style={{ objectPosition: focus(alt) }} />}
-      </div>
-    )
-  return (
-    <div className="pv pv-type" style={accent ? ({ '--a': accent } as CSSProperties) : undefined} aria-hidden>
-      <Monogram />
-      <span>{name.replace(/\s*\(.*\)$/, '').replace(/\s+\d+([.,]\d+)?\s*ml\b.*$/i, '')}</span>
-    </div>
-  )
-}
-
-export function ProductCard({ p, accent, to, alt }: { p: Product | ListingProduct; accent?: string; to?: string | null; alt?: string }) {
-  const full = p as Product
-  const body = (
-    <>
-      <ProductVisual image={p.image} name={p.name} accent={accent} alt={alt} />
-      <div className="pc-copy">
-        {'kind' in p && p.kind && <span className="pc-kind">{p.kind}</span>}
-        {full.tag && <span className="pc-kind">{full.tag}</span>}
-        <h3>{p.name}</h3>
-        {full.note && <p className="pc-note">{full.note}</p>}
-        <p>{p.desc}</p>
-        {full.features && full.features.length > 0 && (
-          <ul className="pc-feats">
-            {full.features.map(f => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        )}
-        {full.inci && (
-          <p className="pc-inci">
-            <span>{full.inci.label}</span> {full.inci.value}
-          </p>
-        )}
-        {to && (
-          <span className="pc-go">
-            Koleksiyona git <Arrow />
-          </span>
-        )}
-      </div>
-    </>
-  )
-  return to ? (
-    <Link to={to} className="pc">
-      {body}
-    </Link>
-  ) : (
-    <article className="pc">{body}</article>
   )
 }
 
@@ -183,10 +65,10 @@ export function Faqs({ items }: { items: Faq[] }) {
   )
 }
 
-export function Marquee({ items, dark = false }: { items: string[]; dark?: boolean }) {
+export function Marquee({ items }: { items: string[] }) {
   const row = [...items, ...items, ...items, ...items]
   return (
-    <div className={`marquee ${dark ? 'dark' : ''}`} aria-label={items.join(', ')}>
+    <div className="marquee" aria-label={items.join(', ')}>
       <div className="marquee-track" aria-hidden>
         {row.map((t, i) => (
           <span key={i}>
@@ -196,23 +78,6 @@ export function Marquee({ items, dark = false }: { items: string[]; dark?: boole
         ))}
       </div>
     </div>
-  )
-}
-
-export function CtaBand({ title, text, button, subject }: { title: ReactNode; text?: string; button: string; subject?: string }) {
-  return (
-    <section className="ctaband">
-      <Monogram className="ctaband-swirl" />
-      <div className="wrap ctaband-in rv">
-        <div>
-          <h2 className="display">{title}</h2>
-          {text && <p>{text}</p>}
-        </div>
-        <Link to={subject ? `/iletisim?konu=${encodeURIComponent(subject)}` : '/iletisim'} className="btn light">
-          {button} <Arrow />
-        </Link>
-      </div>
-    </section>
   )
 }
 
@@ -257,28 +122,5 @@ export function FilmLightbox({ open, onClose, title }: { open: boolean; onClose:
       </button>
     </div>,
     document.body,
-  )
-}
-
-export function VideoFeature({ title = 'Golden Age Intense Treatment', text = 'Profesyonel uygulama protokolünü adım adım izleyin.' }: { title?: string; text?: string }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <section className="vfeat">
-      <div className="wrap">
-        <button className="vfeat-frame rv-img" onClick={() => setOpen(true)} aria-label={`${title} uygulama videosunu oynat`}>
-          <img src={img('vid-touch')} alt="" loading="lazy" />
-          <span className="vfeat-shade" />
-          <span className="vfeat-copy">
-            <span className="eyebrow light">Uygulama videosu</span>
-            <span className="vfeat-title">{title}</span>
-            <span className="vfeat-text">{text}</span>
-          </span>
-          <span className="vfeat-play" aria-hidden>
-            <span className="ico-play" />
-          </span>
-        </button>
-      </div>
-      <FilmLightbox open={open} onClose={() => setOpen(false)} title={title} />
-    </section>
   )
 }

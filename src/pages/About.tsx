@@ -1,13 +1,45 @@
 import { useEffect, useRef } from 'react'
-import { about, img, milestones } from '../content'
-import { useIntro, useReveal } from '../components/motion'
-import { Monogram, PageHero } from '../components/ui'
+import { gsap } from 'gsap'
+import { about, img } from '../content'
+import { useReveal } from '../components/motion'
+import { Years } from '../components/scenes'
+import { Ask, Facts, Lit, Stage, useScene } from '../components/stage'
 
-const PICS = ['golden-lab', 'gold-mask-model', 'golden-hero-tr', 'poster-50']
+const PICS = ['golden-lab', 'gold-mask-model', 'golden-still', 'vid-lineup']
+const FACTS = [
+  { title: '1974', text: 'Valencia, İspanya' },
+  { title: '80+', text: 'ülkede varlık' },
+  { title: '50+', text: 'yıllık deneyim' },
+  { title: '2017', text: 'Türkiye’de Slimwell Group ile' },
+]
+
+// The picture of a chapter opens from a round lens while the text beside it is read.
+function Chapter({ title, sub, text, pic }: { title: string; sub: string; text: string[]; pic: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useScene(ref, el => {
+    gsap.fromTo('.cp-pic', { clipPath: 'circle(24% at 50% 50%)' }, { clipPath: 'circle(76% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 15%', scrub: 0.5 } })
+    gsap.fromTo('.cp-pic img', { scale: 1.35 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 60%', scrub: 0.5 } })
+  })
+  return (
+    <section className="cp" ref={ref}>
+      <div className="wrap">
+        <div className="cp-pic">
+          <img src={img(pic)} alt="" loading="lazy" />
+        </div>
+        <div className="cp-copy">
+          <h2>{title}</h2>
+          {sub && <p className="cp-sub">{sub}</p>}
+          {text.map(t => (
+            <p key={t.slice(0, 24)}>{t}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function About() {
   const page = useRef<HTMLDivElement>(null)
-  useIntro(page)
   useReveal(page)
   useEffect(() => {
     document.title = 'Hakkımızda — Casmara Türkiye'
@@ -17,61 +49,21 @@ export default function About() {
     c.text.length ? [{ title: all[i - 1] && !all[i - 1].text.length ? all[i - 1].title : c.title, sub: all[i - 1] && !all[i - 1].text.length ? c.title : '', text: c.text }] : [],
   )
   return (
-    <div ref={page}>
-      <PageHero eyebrow="Hakkımızda" title={about.title} text={about.intro} crumbs={[{ label: 'Kurumsal' }, { label: 'Hakkımızda' }]} image="poster-50" />
-      <section className="section">
-        <div className="wrap stats big rv-stagger">
-          <div>
-            <strong>1974</strong>
-            <span>Valencia, İspanya</span>
-          </div>
-          <div>
-            <strong>80+</strong>
-            <span>ülkede varlık</span>
-          </div>
-          <div>
-            <strong>50+</strong>
-            <span>yıllık deneyim</span>
-          </div>
-          <div>
-            <strong>2017</strong>
-            <span>Türkiye’de Slimwell Group ile</span>
-          </div>
+    <div ref={page} className="inner">
+      <Stage crumbs={[{ label: 'Kurumsal' }, { label: 'Hakkımızda' }]} lines={['50 yılı aşkın', 'kozmetik inovasyonu']} scene={{ hue: 'jel', image: 'hero-pink', fit: 'cover', pos: '20% 40%' }} />
+      <section className="say">
+        <div className="wrap">
+          <Lit text={about.intro} />
+          <Facts items={FACTS} />
         </div>
       </section>
       {chapters.map((c, n) => (
-        <section key={c.title} className={`section chapter ${n % 2 ? 'flip' : ''}`}>
-          <div className="wrap ch-grid">
-            <div className="ch-img rv-img">
-              <img src={img(PICS[n % PICS.length])} alt="" loading="lazy" data-parallax="5" />
-            </div>
-            <div className="ch-copy">
-              <em className="ch-n rv">{String(n + 1).padStart(2, '0')}</em>
-              <h2 className="display l rv">{c.title}</h2>
-              {c.sub && <p className="ch-sub rv">{c.sub}</p>}
-              {c.text.map(t => (
-                <p key={t.slice(0, 24)} className="rv">
-                  {t}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Chapter key={c.title} {...c} pic={PICS[n % PICS.length]} />
       ))}
-      <section className="section timeline-sec">
-        <Monogram className="tl-swirl" />
-        <div className="wrap">
-          <p className="eyebrow rv">Kilometre taşları</p>
-          <ol className="timeline rv-stagger">
-            {milestones.map(m => (
-              <li key={m.year}>
-                <strong>{m.year}</strong>
-                <p>{m.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <div className="scenes">
+        <Years />
+      </div>
+      <Ask title="Casmara’yı merkezinizde uygulamak ister misiniz?" text="Kabin protokolleri, eğitimler ve bayilik için ekibimizle görüşün." button="Bize yazın" hue="golden" />
     </div>
   )
 }
