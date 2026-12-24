@@ -91,11 +91,11 @@
   display: block;
 }
 .h-line.a {
-  right: calc(50% + 5vw);
+  right: calc(50% + max(5vw, 8.5vh));
   top: 24%;
 }
 .h-line.b {
-  left: calc(50% + 6.5vw);
+  left: calc(50% + max(6.5vw, 10.5vh));
   top: 47%;
 }
 .h-bottle {
@@ -107,20 +107,33 @@
   aspect-ratio: 368 / 1492;
   filter: drop-shadow(0 40px 34px rgba(120, 30, 60, 0.24));
 }
+.h-tilt,
+.h-rise,
 .h-bottle img {
+  display: block;
   width: 100%;
   height: 100%;
 }
+/* a strip of light cut to the shape of the bottle */
+.h-shine {
+  --sx: 50;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mask-size: 100% 100%;
+  mix-blend-mode: screen;
+  background: linear-gradient(97deg, transparent calc(var(--sx) * 1% - 30%), rgba(255, 240, 244, 0.5) calc(var(--sx) * 1%), transparent calc(var(--sx) * 1% + 22%));
+}
 .b1 {
-  width: min(25vw, 38vh);
-  left: 68%;
+  width: min(22vw, 38vh);
+  left: 73%;
   top: 10%;
   opacity: 0.85;
 }
 .b2 {
   width: 10vw;
   left: 17%;
-  top: 55%;
+  top: 59%;
 }
 .b3 {
   width: 5.6vw;
@@ -134,7 +147,7 @@
 }
 .b5 {
   width: min(7vw, 11vh);
-  left: 69%;
+  left: 80%;
   top: 70%;
 }
 .b6 {
@@ -163,7 +176,8 @@
   font-weight: 600;
 }
 .n1 {
-  left: calc(50% + 5.5vw);
+  /* clear of the bottle, whose width follows the height of the screen */
+  left: calc(50% + max(5.5vw, 11.5vh));
   top: 27%;
 }
 .n1 i,
@@ -180,7 +194,7 @@
   transform-origin: 100% 0;
 }
 .n3 {
-  left: calc(50% + 6vw);
+  left: calc(50% + max(6vw, 10vh));
   top: 68%;
 }
 .h-foot {

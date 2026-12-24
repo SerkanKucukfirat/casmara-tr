@@ -70,6 +70,39 @@ const NOTES = [
   { name: 'HyalFirm®', text: 'yoğun nem ve dolgunluk', className: 'n3' },
 ]
 
+// The bottle leans after the pointer, turns towards it and catches the light on that side.
+// Its notes keep their distance: each moves as far as the glass beside it does.
+const TURN = { x: 26, y: 14, lean: 3, yaw: 20, pitch: 7 }
+function turnBottle(el: HTMLElement) {
+  if (!window.matchMedia('(hover: hover)').matches) return
+  const to = (target: gsap.TweenTarget, prop: string) => gsap.quickTo(target, prop, { duration: 0.9, ease: 'power3' })
+  const tilt = el.querySelector<HTMLElement>('.h-tilt')!
+  gsap.set(tilt, { transformPerspective: 900 })
+  const [x, y, lean, yaw, pitch] = ['x', 'y', 'rotation', 'rotationY', 'rotationX'].map(p => to(tilt, p))
+  const [shineX, shine] = [to('.h-shine', '--sx'), to('.h-shine', 'opacity')]
+  const notes = gsap.utils.toArray<HTMLElement>('.h-note', el).map(n => ({ n, x: to(n, 'x') }))
+  const lines = gsap.utils.toArray<HTMLElement>('.h-line', el).map(l => to(l, 'x'))
+  const pose = (dx: number, dy: number, lit: number) => {
+    x(dx * TURN.x)
+    y(dy * TURN.y)
+    lean(dx * TURN.lean)
+    yaw(dx * TURN.yaw)
+    pitch(-dy * TURN.pitch)
+    shineX(50 + dx * 60)
+    shine(lit)
+    notes.forEach(({ n, x: go }) => go(dx * (TURN.x + (el.offsetHeight * 0.545 - n.offsetTop) * TURN.lean * (Math.PI / 180))))
+    lines.forEach(go => go(dx * TURN.x * 0.6))
+  }
+  const move = (e: PointerEvent) => pose((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1, 1)
+  const rest = () => pose(0, 0, 0)
+  el.addEventListener('pointermove', move)
+  el.addEventListener('pointerleave', rest)
+  return () => {
+    el.removeEventListener('pointermove', move)
+    el.removeEventListener('pointerleave', rest)
+  }
+}
+
 function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const [film, setFilm] = useState(false)
@@ -81,7 +114,7 @@ function Hero({ ready }: { ready: boolean }) {
       gsap
         .timeline()
         .fromTo('.h-line > span', { yPercent: 112 }, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12 }, 0)
-        .fromTo('.h-bottle img', { y: 160, rotation: -6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.6, ease: 'expo.out' }, 0.1)
+        .fromTo('.h-rise', { y: 160, rotation: -6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.6, ease: 'expo.out' }, 0.1)
         .fromTo('.bead > img', { scale: 0 }, { scale: 1, duration: 1.3, ease: 'elastic.out(1,0.7)', stagger: 0.07 }, 0.45)
         .fromTo('.h-note', { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.14 }, 1)
         .fromTo('.h-note i', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'expo.out', stagger: 0.14 }, 1)
@@ -97,7 +130,8 @@ function Hero({ ready }: { ready: boolean }) {
     gsap.to('.h-line.b', { xPercent: 16, ease: 'none', scrollTrigger: st })
     gsap.to('.h-bottle', { yPercent: 12, rotation: 14, ease: 'none', scrollTrigger: st })
     beads.forEach(b => gsap.to(b, { yPercent: -70 * Number(b.dataset.depth), ease: 'none', scrollTrigger: st }))
-    return driftBeads(el)
+    const stops = [driftBeads(el), turnBottle(el)]
+    return () => stops.forEach(stop => stop?.())
   })
 
   return (
@@ -114,7 +148,12 @@ function Hero({ ready }: { ready: boolean }) {
       <Bead kind="cam" className="b2" depth={0.9} />
       <Bead kind="jel" className="b3" depth={0.7} />
       <div className="h-bottle">
-        <img src={img('sise-golden-cream')} alt="Casmara Golden Age Intense Cream şişesi" width="368" height="1492" />
+        <div className="h-tilt">
+          <div className="h-rise">
+            <img src={img('sise-golden-cream')} alt="Casmara Golden Age Intense Cream şişesi" width="368" height="1492" />
+            <span className="h-shine" style={{ maskImage: `url(${img('sise-golden-cream')})`, WebkitMaskImage: `url(${img('sise-golden-cream')})` }} />
+          </div>
+        </div>
       </div>
       <Bead kind="damla" className="b4" depth={1.3} />
       <Bead kind="jel" className="b5" depth={1.7} />
