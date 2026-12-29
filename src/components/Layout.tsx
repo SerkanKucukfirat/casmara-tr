@@ -3,7 +3,7 @@ import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CONTACT, collections, img, nav, policies } from '../content'
+import { CONTACT, HEOCADEMY_URL, collections, img, nav, policies } from '../content'
 import { reduced } from './motion'
 import { Logo, Monogram } from './ui'
 
@@ -111,6 +111,7 @@ function Header() {
             <NavLink to="/hakkimizda" onMouseEnter={open('corporate')} onFocus={open('corporate')}>
               Kurumsal
             </NavLink>
+            <Heocademy onMouseEnter={close} />
           </nav>
           <button className="hdr-search" aria-label="Ara" onClick={() => setSearch(true)}>
             <svg viewBox="0 0 24 24" aria-hidden>
@@ -211,6 +212,7 @@ function Header() {
           <MobileGroup title="Cilt Bakımları" to="/cilt-bakimlari" links={nav.cares} />
           <MobileGroup title="Aktif İçerikler" to="/aktif-icerikler" links={nav.actives} />
           <MobileGroup title="Kurumsal" to="/hakkimizda" links={nav.corporate} />
+          <Heocademy />
           <div className="drawer-foot">
             <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -220,6 +222,23 @@ function Header() {
 
       <SearchOverlay open={search} onClose={() => setSearch(false)} />
     </>
+  )
+}
+
+function Heocademy({ onMouseEnter }: { onMouseEnter?: () => void }) {
+  return (
+    <a
+      className="heo"
+      href={HEOCADEMY_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Heocademy, Casmara eğitimleri (yeni sekmede açılır)"
+      onMouseEnter={onMouseEnter}
+      onFocus={onMouseEnter}
+    >
+      <i aria-hidden />
+      Heocademy
+    </a>
   )
 }
 
@@ -342,6 +361,9 @@ function Footer() {
               {l.label}
             </Link>
           ))}
+          <a href={HEOCADEMY_URL} target="_blank" rel="noreferrer">
+            Heocademy
+          </a>
           {policies.map(p => (
             <Link key={p.slug} to={`/politikalar/${p.slug}`}>
               {p.title}

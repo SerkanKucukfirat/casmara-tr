@@ -75,6 +75,9 @@ export const ingredientImage = (c: Collection, i: number) => {
   return pic ? img(pic) : null
 }
 
+// Casmara courses on the Slimwell Group training platform
+export const HEOCADEMY_URL = 'https://slimwell.heocademy.com/kategori/14-slimwell-group--casmara-'
+
 export const CONTACT = {
   company: 'Slimwell Group',
   address: 'İçerenköy Mah. Karaman Çiftlik Yolu Cad. Karakum Sokak No:2 Ataşehir / İstanbul',
