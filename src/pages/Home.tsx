@@ -5,11 +5,11 @@ import { bySlug, cares, collections, concerns, featured, focus, img, type Collec
 import { reduced, useReveal } from '../components/motion'
 import { Closer, Protocol, Years } from '../components/scenes'
 import { Bead, driftBeads, useScene, type BeadKind } from '../components/stage'
-import { Arrow, AutoVideo, FilmLightbox } from '../components/ui'
+import { Arrow, AutoVideo } from '../components/ui'
 
-const golden = bySlug(collections, 'golden-age-intense-treatment') as Collection
+const retinol = bySlug(collections, 'retinol-proage-treatment') as Collection
 
-// First visit of a session: six drops circle while the counter runs, melt into one and fill the screen with mask pink.
+// First visit of a session: six drops circle while the counter runs, melt into one and fill the screen with the lilac of the hero.
 const SEEN = 'casmara-acilis'
 function Opening({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -51,7 +51,7 @@ function Opening({ onDone }: { onDone: () => void }) {
   return (
     <div className="opening" ref={ref} aria-hidden>
       <div className="op-ring">
-        {(['jel', 'inci', 'jel', 'cam', 'jel', 'inci'] as BeadKind[]).map((k, i) => (
+        {(['mor', 'mor-inci', 'mor', 'mor-cam', 'mor', 'mor-inci'] as BeadKind[]).map((k, i) => (
           <img key={i} className="op-drop" src={img(`jel-${k}`)} alt="" />
         ))}
       </div>
@@ -63,11 +63,11 @@ function Opening({ onDone }: { onDone: () => void }) {
   )
 }
 
-// What the drops around the bottle stand for: three actives of the Golden Age formula.
+// What the drops around the bottle stand for: three actives of the Retinol Proage line.
 const NOTES = [
-  { name: 'Exosome Technology', text: 'yenilenme desteği', className: 'n1' },
-  { name: 'Pro-Collagen', text: 'sıkılık ve elastikiyet görünümü', className: 'n2' },
-  { name: 'HyalFirm®', text: 'yoğun nem ve dolgunluk', className: 'n3' },
+  { name: 'Pure Retinol', text: 'yenilenme desteği', className: 'n1' },
+  { name: 'Bakuchiol', text: 'elastikiyet görünümü', className: 'n2' },
+  { name: 'RETI-BOOST', text: 'retinol etkinliğine destek', className: 'n3' },
 ]
 
 // The bottle leans after the pointer, turns towards it and catches the light on that side.
@@ -105,7 +105,6 @@ function turnBottle(el: HTMLElement) {
 
 function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null)
-  const [film, setFilm] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -144,20 +143,20 @@ function Hero({ ready }: { ready: boolean }) {
           <span>sınır yok.</span>
         </span>
       </h1>
-      <Bead kind="inci" className="b1" depth={0.5} />
-      <Bead kind="cam" className="b2" depth={0.9} />
-      <Bead kind="jel" className="b3" depth={0.7} />
+      <Bead kind="mor-inci" className="b1" depth={0.5} />
+      <Bead kind="mor-cam" className="b2" depth={0.9} />
+      <Bead kind="mor" className="b3" depth={0.7} />
       <div className="h-bottle">
         <div className="h-tilt">
           <div className="h-rise">
-            <img src={img('sise-golden-cream')} alt="Casmara Golden Age Intense Cream şişesi" width="368" height="1492" />
-            <span className="h-shine" style={{ maskImage: `url(${img('sise-golden-cream')})`, WebkitMaskImage: `url(${img('sise-golden-cream')})` }} />
+            <img src={img('sise-retinol')} alt="Casmara Retinol Proage Renewal Night Cream şişesi" width="363" height="1497" />
+            <span className="h-shine" style={{ maskImage: `url(${img('sise-retinol')})`, WebkitMaskImage: `url(${img('sise-retinol')})` }} />
           </div>
         </div>
       </div>
-      <Bead kind="damla" className="b4" depth={1.3} />
-      <Bead kind="jel" className="b5" depth={1.7} />
-      <Bead kind="cam" className="b6" depth={1.5} />
+      <Bead kind="mor-damla" className="b4" depth={1.3} />
+      <Bead kind="mor" className="b5" depth={1.7} />
+      <Bead kind="mor-cam" className="b6" depth={1.5} />
       <ul className="h-notes">
         {NOTES.map(n => (
           <li key={n.name} className={`h-note ${n.className}`}>
@@ -168,19 +167,16 @@ function Hero({ ready }: { ready: boolean }) {
         ))}
       </ul>
       <div className="wrap h-foot">
-        <p>1974’ten bu yana Valencia’da geliştirilen profesyonel cilt bakımı. Yeni nesil protokol: Golden Age.</p>
+        <p>1974’ten bu yana Valencia’da geliştirilen profesyonel cilt bakımı. Yeni nesil protokol: Retinol Proage.</p>
         <div className="h-act">
-          <Link to={`/koleksiyonlar/${golden.slug}`} className="btn">
-            Golden Age’i inceleyin
+          <Link to={`/koleksiyonlar/${retinol.slug}`} className="btn">
+            Retinol Proage’i inceleyin
           </Link>
-          <button className="playlink" onClick={() => setFilm(true)} aria-label="Uygulama filmi">
-            <span className="ico-play" />
-            <span className="long">Uygulama filmi</span>
-            <span className="short">Film</span>
-          </button>
+          <Link to="/koleksiyonlar" className="link">
+            Tüm koleksiyonlar
+          </Link>
         </div>
       </div>
-      <FilmLightbox open={film} onClose={() => setFilm(false)} title={golden.title} />
     </section>
   )
 }

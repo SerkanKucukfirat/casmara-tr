@@ -23,7 +23,7 @@ export function useScene(ref: RefObject<HTMLElement | null>, build: (el: HTMLEle
   }, [])
 }
 
-export type BeadKind = Hue | 'cam' | 'inci' | 'damla'
+export type BeadKind = Hue | 'cam' | 'inci' | 'damla' | 'mor' | 'mor-cam' | 'mor-inci' | 'mor-damla'
 // A drop of mask gel. `depth` sets how far it moves with the pointer and the scroll.
 export function Bead({ kind, className, depth = 1 }: { kind: BeadKind; className: string; depth?: number }) {
   return (

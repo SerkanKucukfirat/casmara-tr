@@ -54,7 +54,7 @@
   width: 150vmax;
   height: 150vmax;
   border-radius: 50%;
-  background: var(--pink);
+  background: #c9a3d6;
   transform: scale(0);
 }
 .op-count {
@@ -66,12 +66,16 @@
 }
 
 /* ---------- hero ---------- */
+/* the hero wears the purple of the Retinol Proage tube and hands its lilac on to the next band */
+.scenes {
+  --lilac: #e6d3ec;
+}
 .h {
   position: relative;
   height: 100svh;
   min-height: 620px;
   overflow: clip;
-  background: radial-gradient(60vw 60vw at 50% 58%, #fff 0, rgba(255, 255, 255, 0) 70%), linear-gradient(#f8f1f3 60%, var(--blush));
+  background: radial-gradient(60vw 58% at 50% 56%, #fff 0, rgba(255, 255, 255, 0) 70%), linear-gradient(#f6f1f6 52%, var(--lilac));
 }
 .h.waiting > * {
   visibility: hidden;
@@ -102,10 +106,10 @@
   position: absolute;
   left: 50%;
   top: 13.5%;
-  height: 82%;
+  height: 80%;
   transform: translateX(-50%) rotate(7deg);
-  aspect-ratio: 368 / 1492;
-  filter: drop-shadow(0 40px 34px rgba(120, 30, 60, 0.24));
+  aspect-ratio: 363 / 1497;
+  filter: drop-shadow(0 40px 34px rgba(80, 25, 85, 0.28));
 }
 .h-tilt,
 .h-rise,
@@ -177,7 +181,7 @@
 }
 .n1 {
   /* clear of the bottle, whose width follows the height of the screen */
-  left: calc(50% + max(5.5vw, 11.5vh));
+  left: calc(50% + max(5.5vw, 15.5vh));
   top: 27%;
 }
 .n1 i,
@@ -227,9 +231,35 @@
   color: var(--rose);
 }
 
+/* tall tablets: the tube follows the height, so it gives the words their room back */
+@media (min-width: 901px) and (orientation: portrait) {
+  .h-title {
+    font-size: 8.4vw;
+  }
+  .h-bottle {
+    top: 19%;
+    height: min(64%, 86vw);
+  }
+  .h-line.a {
+    right: calc(50% + 9vw);
+  }
+  .h-line.b {
+    left: calc(50% + 11vw);
+  }
+  .n1 {
+    left: calc(50% + 18vw);
+  }
+  .n2 {
+    right: calc(50% + 12vw);
+  }
+  .n3 {
+    left: calc(50% + 11vw);
+  }
+}
+
 /* ---------- premise ---------- */
 .premise {
-  background: linear-gradient(var(--blush), var(--ivory) 34%);
+  background: linear-gradient(var(--lilac), var(--ivory) 34%);
   padding: clamp(90px, 13vw, 210px) 0 clamp(80px, 10vw, 160px);
 }
 .pr-text {
@@ -901,6 +931,10 @@
   }
   .h-act .btn {
     padding-inline: 1.35rem;
+    white-space: nowrap;
+  }
+  .h-act .link {
+    display: none;
   }
   .h-foot p {
     font-size: 0.98rem;
