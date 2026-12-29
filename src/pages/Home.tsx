@@ -137,10 +137,16 @@ function Hero({ ready }: { ready: boolean }) {
     <section className={`h ${ready ? '' : 'waiting'}`} ref={ref}>
       <h1 className="h-title">
         <span className="h-line a">
-          <span>Kozmetikte</span>
+          <span>
+            Güzellikte <br />
+            sınır
+          </span>
         </span>{' '}
         <span className="h-line b">
-          <span>sınır yok.</span>
+          <span>
+            tanımayan <br />
+            bilim.
+          </span>
         </span>
       </h1>
       <Bead kind="mor-inci" className="b1" depth={0.5} />
