@@ -106,7 +106,7 @@ function DevicePage({ d }: { d: Device }) {
           <Facts items={d.features.map(([title, text]) => ({ title, text }))} />
         </div>
       </section>
-      <Phases title="Nasıl kullanılır?" steps={d.steps.map(t => ({ title: t }))} hue={s.hue} image="ct-glasses" />
+      <Phases title="Nasıl kullanılır?" steps={d.steps.map(t => ({ title: t }))} hue={s.hue} image="ct-glasses-yuz" />
       <section className="read">
         <div className="wrap">
           <h2>Göz çevresine özel ilgi</h2>
