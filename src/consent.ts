@@ -79,6 +79,10 @@ function loadGoogle(c: Choice) {
   const ads = c.ads ? 'granted' : 'denied'
   gtag('consent', 'default', { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: c.analytics ? 'granted' : 'denied' })
   gtag('set', 'ads_data_redaction', !c.ads)
+  // the Google accounts are linked and call each other even without cookies: switch off the one not allowed
+  const off = window as unknown as Record<string, boolean>
+  for (const id of [GA, 'G-2HP8YD36WK']) off[`ga-disable-${id}`] = !c.analytics
+  off[`ga-disable-${ADS}`] = !c.ads
   gtag('js', new Date())
   const ids = [c.analytics && GA, c.ads && ADS].filter(Boolean)
   for (const id of ids) gtag('config', id)
