@@ -85,6 +85,8 @@ export const CONTACT = {
   address: 'İçerenköy Mah. Karaman Çiftlik Yolu Cad. Karakum Sokak No:2 Ataşehir / İstanbul',
   phone: '+90 216 369 1 369',
   phoneHref: 'tel:+902163691369',
+  // the WhatsApp number of www.casmaratr.com
+  whatsapp: 'https://wa.me/905413691369?text=Merhaba%20bilgi%20almak%20istiyorum',
   email: 'info@slimwell.com.tr',
   instagram: 'https://www.instagram.com/casmara.turkiye/',
   web: 'www.casmaratr.com',

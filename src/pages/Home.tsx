@@ -173,8 +173,10 @@ function Hero({ ready }: { ready: boolean }) {
           <Link to={`/koleksiyonlar/${golden.slug}`} className="btn">
             Golden Age’i inceleyin
           </Link>
-          <button className="playlink" onClick={() => setFilm(true)}>
-            <span className="ico-play" /> Uygulama filmi
+          <button className="playlink" onClick={() => setFilm(true)} aria-label="Uygulama filmi">
+            <span className="ico-play" />
+            <span className="long">Uygulama filmi</span>
+            <span className="short">Film</span>
           </button>
         </div>
       </div>
