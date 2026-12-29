@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CONTACT, collections } from '../content'
 import { useReveal } from '../components/motion'
 import { Stage } from '../components/stage'
@@ -98,7 +98,14 @@ export default function Contact() {
               <textarea name="message" rows={5} />
             </label>
             <label className="consent full">
-              <input type="checkbox" required /> Kişisel verilerimin KVKK Aydınlatma Metni kapsamında işlenmesini kabul ediyorum.
+              <input type="checkbox" required />
+              <span>
+                Kişisel verilerimin{' '}
+                <Link to="/politikalar/kisisel-verilerin-korunmasina-iliskin-aydinlatma-metni" target="_blank">
+                  KVKK Aydınlatma Metni
+                </Link>{' '}
+                kapsamında işlenmesini kabul ediyorum.
+              </span>
             </label>
             <button className="btn">
               Gönder

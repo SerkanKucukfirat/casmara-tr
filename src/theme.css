@@ -211,6 +211,7 @@ body {
 .ftr-brand p,
 .ftr-ig,
 .ftr-grid > div:not(.ftr-brand) a,
+.ftr-grid .ck-foot,
 .ftr-contact p,
 .ftr-bottom {
   color: var(--plum);
@@ -218,7 +219,8 @@ body {
 .ftr-brand p {
   margin-top: 0;
 }
-.ftr-grid a:hover {
+.ftr-grid a:hover,
+.ftr-grid .ck-foot:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -242,4 +244,305 @@ body {
   .ftr-top .btn {
     justify-self: start;
   }
+}
+
+/* ---------- cookie window (KVKK) ---------- */
+.ck {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 80;
+  width: 440px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fffafb;
+  color: var(--plum);
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: 0 24px 60px rgba(66, 9, 29, 0.24);
+  outline: none;
+  animation: ck-in 0.6s var(--ease) both;
+}
+@keyframes ck-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.ck p {
+  margin: 0;
+}
+.ck .ck-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.ck-text,
+.ck-row p {
+  color: var(--muted);
+}
+.ck-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--plum);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ck-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+label.ck-row {
+  cursor: pointer;
+}
+.ck-row b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ck-row p span {
+  display: block;
+  opacity: 0.8;
+  font-size: 13px;
+}
+.ck-always {
+  flex: none;
+  font-size: 13px;
+  color: var(--wine);
+}
+.ck-row input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  border: 1.5px solid #8a6371;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.ck-row input::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #8a6371;
+  transition: transform 0.25s var(--ease);
+}
+.ck-row input:checked {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+.ck-row input:checked::before {
+  transform: translateX(20px);
+  background: #fff;
+}
+.ck-link {
+  display: inline-block;
+  margin: 10px 0 16px;
+  color: var(--plum);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* the three answers look exactly alike on purpose: none may be pushed on the visitor */
+.ck-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+/* on a short screen the list scrolls and the answers stay in sight */
+.ck:not(.ck-bar) .ck-actions {
+  position: sticky;
+  bottom: -24px;
+  margin: 0 -24px -24px;
+  padding: 10px 24px 24px;
+  background: #fffafb;
+}
+.ck-actions button {
+  min-height: 46px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--plum);
+  color: #fffafb;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+@media (hover: hover) {
+  .ck-actions button:hover {
+    background: var(--wine);
+  }
+}
+.ck :is(a, button, input):focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 2px;
+}
+/* an open menu or form comes first */
+html.locked .ck {
+  visibility: hidden;
+}
+.ck-foot {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .ck {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 20px;
+    font-size: 14px;
+  }
+  .ck:not(.ck-bar) .ck-actions {
+    bottom: -20px;
+    margin: 0 -20px -20px;
+    padding: 10px 20px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck {
+    animation: none;
+  }
+}
+
+/* wide screens: the first question is a low bar, so the page's headline stays in view */
+@media (min-width: 1100px) {
+  .ck-bar {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    column-gap: 40px;
+    align-items: center;
+    width: min(960px, calc(100vw - 48px));
+    padding: 20px 28px;
+    font-size: 14px;
+  }
+  .ck-bar > * {
+    grid-column: 1;
+  }
+  .ck-bar .ck-title {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+  .ck-bar .ck-link {
+    margin: 6px 0 0;
+    justify-self: start;
+  }
+  .ck-bar .ck-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* cookie table on the information page */
+.ck-table {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+.ck-table table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ck-table :is(th, td) {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ck-table thead th {
+  color: var(--plum);
+  font-weight: 600;
+}
+.ck-table :is(thead, tbody) th:first-child {
+  min-width: 200px;
+}
+.ck-table tbody th {
+  color: var(--plum);
+  overflow-wrap: anywhere;
+}
+.ck-inline {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* phones: each cookie becomes a small block instead of a table that must be dragged sideways */
+@media (max-width: 760px) {
+  .ck-table :is(table, tbody, tr, th, td) {
+    display: block;
+    min-width: 0;
+  }
+  .ck-table thead {
+    display: none;
+  }
+  .ck-table tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ck-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  .ck-table tbody th {
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+}
+.ftr-grid .ck-foot {
+  display: block;
+  padding: 0.18rem 0;
+  font-size: 0.9rem;
+}
+.inner .form .consent > span {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: inherit;
+}
+.form .consent a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* the topic list holds long names; without this the page is wider than a small phone */
+.contact > *,
+.form label,
+.form :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
 }

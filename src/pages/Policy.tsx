@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { bySlug, policies } from '../content'
 import { Stage } from '../components/stage'
+import CookieText from '../components/CookieText'
 import { Blocks } from './Blog'
 import NotFound from './NotFound'
 
@@ -25,7 +26,7 @@ export default function PolicyPage() {
             ))}
           </aside>
           <div className="prose">
-            <Blocks blocks={p.blocks} />
+            {p.slug === 'cerez-politikasi' ? <CookieText /> : <Blocks blocks={p.blocks} />}
           </div>
         </div>
       </section>

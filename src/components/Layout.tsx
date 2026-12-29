@@ -4,6 +4,8 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { CONTACT, HEOCADEMY_URL, collections, img, nav, policies } from '../content'
+import { openCookieSettings } from '../consent'
+import CookieConsent from './CookieConsent'
 import { reduced } from './motion'
 import { Logo, Monogram } from './ui'
 
@@ -369,6 +371,9 @@ function Footer() {
               {p.title}
             </Link>
           ))}
+          <button type="button" className="ck-foot" onClick={openCookieSettings}>
+            Çerez ayarları
+          </button>
         </div>
         <div className="ftr-contact">
           <h3>İletişim</h3>
@@ -400,6 +405,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CookieConsent />
     </>
   )
 }

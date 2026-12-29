@@ -4158,62 +4158,9 @@
  ],
  "policies": [
   {
-   "title": "Çerez Politikası",
+   "title": "Çerez Aydınlatma Metni",
    "slug": "cerez-politikasi",
-   "blocks": [
-    {
-     "t": "h3",
-     "x": "1. Çerezlerin Amacı"
-    },
-    {
-     "t": "p",
-     "x": "Web sitemizde kullanıcı deneyimini geliştirmek, site kullanımını analiz etmek ve teknik olarak siteyi çalışır durumda tutmak amacıyla çerezler kullanılmaktadır. Çerezler, kullanıcıların cihazlarına yerleştirilen küçük veri dosyalarıdır ve kullanıcıların tarayıcı ayarlarıyla yönetilebilir."
-    },
-    {
-     "t": "h3",
-     "x": "2. Kullanılan Çerez Türleri"
-    },
-    {
-     "t": "p",
-     "x": "Web sitemizde aşağıdaki çerez türleri kullanılabilir;"
-    },
-    {
-     "t": "p",
-     "x": "Zorunlu Çerezler: Siteye erişim ve temel işlevlerin çalışması için gerekli çerezlerdir. Bu çerezler olmadan web sitesinin bazı bölümleri çalışmayabilir."
-    },
-    {
-     "t": "p",
-     "x": "Analitik/Performans Çerezleri: Site trafiğini ve kullanım verilerini analiz etmek, kullanıcı deneyimini iyileştirmek için kullanılır. Bu çerezler, kullanıcıların hangi sayfaları ziyaret ettiğini, ne kadar süre kaldığını ve siteyi nasıl kullandığını anlamamıza yardımcı olur."
-    },
-    {
-     "t": "p",
-     "x": "Fonksiyonel Çerezler: Kullanıcı tercihlerini hatırlamak veya kişiselleştirilmiş içerik sunmak için kullanılır."
-    },
-    {
-     "t": "h3",
-     "x": "3. Çerezlerin Yönetimi"
-    },
-    {
-     "t": "p",
-     "x": "Kullanıcılar çerezleri tarayıcı ayarlarından yönetebilir, reddedebilir veya silebilir. Çerezlerin devre dışı bırakılması durumunda, bazı web sitesi işlevleri kısıtlı çalışabilir."
-    },
-    {
-     "t": "h3",
-     "x": "4. Veri İşleme ve Saklama"
-    },
-    {
-     "t": "p",
-     "x": "Çerezler aracılığıyla elde edilen bilgiler, yalnızca belirtilen amaçlarla kullanılmakta ve KVKK'ya uygun olarak saklanmaktadır. İşleme süresi, verinin amacının ortadan kalkması veya yasal saklama sürelerinin sona ermesiyle sınırlıdır."
-    },
-    {
-     "t": "h3",
-     "x": "5. İletişim"
-    },
-    {
-     "t": "p",
-     "x": "Çerezler veya kişisel verilerin işlenmesi ile ilgili sorularınız için info@slimwell.com.tr üzerinden bizimle iletişime geçebilirsiniz."
-    }
-   ]
+   "blocks": []
   },
   {
    "title": "Gizlilik Politikası",
@@ -4334,7 +4281,7 @@
     },
     {
      "t": "p",
-     "x": "Telefon: +90 216 369 1 3 69"
+     "x": "Telefon: +90 216 369 13 69"
     },
     {
      "t": "p",
@@ -4346,7 +4293,7 @@
     },
     {
      "t": "p",
-     "x": "Bu metin; www.playskin.com.tr internet sitesini ziyaret eden kişilere ait kişisel verilerin hangi kapsamda toplandığını, hangi amaçlarla işlendiğini, kimlere ve hangi hukuki sebeplerle aktarılabileceğini, ne kadar süre saklandığını ve ilgili kişilerin haklarını açıklamak amacıyla hazırlanmıştır."
+     "x": "Bu metin; www.casmaratr.com internet sitesini ziyaret eden kişilere ait kişisel verilerin hangi kapsamda toplandığını, hangi amaçlarla işlendiğini, kimlere ve hangi hukuki sebeplerle aktarılabileceğini, ne kadar süre saklandığını ve ilgili kişilerin haklarını açıklamak amacıyla hazırlanmıştır."
     },
     {
      "t": "h3",
@@ -4383,7 +4330,7 @@
       "Tarafınız ile iletişime geçilmesi,",
       "Ürün ve hizmetlerimiz hakkında bilgi verilmesi,",
       "Site güvenliğinin sağlanması ve trafik analizinin yapılması,",
-      "Himet kalitesinin artırılması ve kullanıcı deneyiminin geliştirilmesi amaçlarıyla işlenmektedir."
+      "Hizmet kalitesinin artırılması ve kullanıcı deneyiminin geliştirilmesi amaçlarıyla işlenmektedir."
      ]
     },
     {
@@ -4451,8 +4398,8 @@
       "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,",
       "Eksik veya yanlış işlenmiş olması hâlinde düzeltilmesini isteme,",
       "KVKK'ya uygun olarak silinmesini veya yok edilmesini isteme,",
-      "Düzletme, silinme veya yok edilme işlemlerinin üçüncü kişilere bildirilmesini isteme,",
-      "İşlenen verilerin münhasıran otomotik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,",
+      "Düzeltme, silinme veya yok edilme işlemlerinin üçüncü kişilere bildirilmesini isteme,",
+      "İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,",
       "Kanuna aykırı işlenmesi sebebiyle zarara uğramanız halinde zararın giderilmesini talep etme."
      ]
     },
