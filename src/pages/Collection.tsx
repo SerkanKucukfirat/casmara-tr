@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { gsap } from 'gsap'
 import { Link, useParams } from 'react-router-dom'
 import { SCENES, actName, bySlug, collections, img, phrase, section, type Collection, type Device, type Hue, type Ingredient } from '../content'
@@ -52,21 +52,33 @@ function Effects({ title, items, hue }: { title: string; items: { title: string;
 }
 
 // Photographs of the range drift sideways against the scroll.
-// pack shots on white are shown whole, photographs fill their frame
-const WHOLE = /^dr-(deep|three|oksijen|golden-uclu|peel-ikili)/
+// Every picture keeps its own proportions, so nothing is cut off: the row shares its width by them.
+// Pack shots on white (dr-) stand whole on the tint of the page.
+const GALLERY: Record<string, [name: string, ratio: number][]> = {
+  'golden-age-intense-treatment': [['golden-still', 882 / 1300], ['dr-golden-uclu', 1], ['golden-lab', 640 / 1140]],
+  'infinity-treatment': [['ge-infinity', 2400 / 988]],
+  'goji-treatment': [['ge-goji', 2400 / 988]],
+  'age-defense-treatment': [['ge-agedefense', 2400 / 988]],
+  'shine-stop-beautyplan-treatment': [['ge-shine', 2400 / 988]],
+  'q10-rescue-nutri-treatment': [['q10-banner', 1600 / 500]],
+  'temizleme-serisi': [['dr-deep-500', 1], ['dr-three-500', 1], ['dr-oksijen-150', 1]],
+  'profesyonel-kimyasal-peeling': [['dr-peel-ikili', 2400 / 988]],
+  'algae-peel-off-maske-koleksiyonu': [['mask-banner', 1600 / 500]],
+}
 
-function Gallery({ pics }: { pics: string[] }) {
+function Gallery({ slug }: { slug: string }) {
+  const pics = GALLERY[slug]
   const ref = useRef<HTMLElement>(null)
   useScene(ref, el => {
     gsap.utils
       .toArray<HTMLElement>('.gl img')
-      .forEach(p => gsap.fromTo(p, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 60%', scrub: true } }))
+      .forEach(p => gsap.fromTo(p, { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 60%', scrub: true } }))
   })
-  if (!pics.length) return null
+  if (!pics) return null
   return (
     <section className={`gl adet${pics.length}`} ref={ref}>
-      {pics.map(p => (
-        <span key={p} className={WHOLE.test(p) ? 'whole' : undefined}>
+      {pics.map(([p, ratio]) => (
+        <span key={p} className={p.startsWith('dr-') ? 'whole' : undefined} style={{ '--r': ratio } as CSSProperties}>
           <img src={img(p)} alt="" loading="lazy" />
         </span>
       ))}
@@ -153,7 +165,6 @@ function TreatmentPage({ c }: { c: Collection }) {
   const sub = hero?.subtitle || c.tagline
   const at = protocol?.steps.findIndex(x => x.title === 'MASKE') ?? -1
   const kit = c.hero.startsWith('dr-set-') || !protocol ? c.hero : (c.wide ?? c.hero)
-  const pics = [c.wide, ...(c.gallery ?? [])].filter((p): p is string => !!p && ![s.image, s.mask, kit].includes(p)).slice(0, 3)
   return (
     <>
       <Stage crumbs={[CRUMB, { label: c.short }]} lines={s.lines} text={sub} scene={s} alt={c.title}>
@@ -202,7 +213,7 @@ function TreatmentPage({ c }: { c: Collection }) {
       )}
       {products && <Packs label={products.label} items={products.items} hue={s.hue} />}
       {effects && <Effects title="Neyi destekler?" items={effects.items.map(e => ({ title: e.title, text: e.desc }))} hue={s.hue} />}
-      <Gallery pics={pics} />
+      <Gallery slug={c.slug} />
       {usp && <Marquee items={usp.items.map(phrase)} />}
       {cta && <Ask title={cta.text} button="İletişime geçin" subject={c.title} hue={s.hue} />}
       {nextOf(c)}

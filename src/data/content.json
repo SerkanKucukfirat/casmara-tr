@@ -171,10 +171,6 @@
    "hero": "dr-set-golden",
    "card": "golden-still",
    "wide": "golden-banner",
-   "gallery": [
-    "dr-golden-uclu",
-    "golden-lab"
-   ],
    "ing": "ing-golden",
    "kind": "collection",
    "vista": "dr-sahne-golden"
@@ -313,9 +309,6 @@
    "hero": "dr-set-infinity",
    "card": "dr-infinity",
    "wide": "infinity-pro",
-   "gallery": [
-    "infinity-eye"
-   ],
    "ing": "ing-infinity",
    "kind": "collection",
    "vista": "dr-sahne-infinity"
@@ -2175,12 +2168,7 @@
    "hero": "dr-temizleyiciler",
    "card": "dr-deep",
    "kind": "collection",
-   "vista": "dr-sahne-temizleme",
-   "gallery": [
-    "dr-deep-500",
-    "dr-three-500",
-    "dr-oksijen-150"
-   ]
+   "vista": "dr-sahne-temizleme"
   },
   {
    "title": "Profesyonel Kimyasal Peeling",
@@ -2299,10 +2287,7 @@
    "card": "peel-case",
    "wide": "dr-peel-kit",
    "kind": "collection",
-   "vista": "dr-sahne-peeling",
-   "gallery": [
-    "dr-peel-ikili"
-   ]
+   "vista": "dr-sahne-peeling"
   },
   {
    "title": "Algae Peel-Off Maske Koleksiyonu",
@@ -2988,7 +2973,7 @@
      "image": "dr-rg-hydronutri"
     },
     {
-     "name": "Golden Age Intense Cream",
+     "name": "Golden Age Intense Cream 50 ml",
      "desc": "Cildi beslemeye ve yaş alma belirtilerinin görünümünü azaltmaya yardımcı yoğun bakım kremi.",
      "kind": "Kremler",
      "collection": "golden-age-intense-treatment",
@@ -3000,13 +2985,6 @@
      "kind": "Kremler",
      "collection": "q10-rescue-nutri-treatment",
      "image": "q10-pack"
-    },
-    {
-     "name": "Golden Age Intense Cream 50 ml",
-     "desc": "Yaş alma belirtilerinin görünümünü azaltmaya, cildi beslemeye ve daha sıkı bir görünüm desteklemeye yardımcı bakım kremi.",
-     "kind": "Kremler",
-     "collection": "golden-age-intense-treatment",
-     "image": "golden-cream"
     },
     {
      "name": "Golden Age Intense Eye Contour 15 ml",

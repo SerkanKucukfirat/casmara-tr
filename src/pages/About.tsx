@@ -5,7 +5,7 @@ import { useReveal } from '../components/motion'
 import { Years } from '../components/scenes'
 import { Ask, Facts, Lit, Stage, useScene } from '../components/stage'
 
-const PICS = ['golden-lab', 'dr-maske-gold', 'golden-still', 'vid-lineup']
+const PICS = ['golden-lab', 'dr-maske-gold', 'golden-still', 'ge-golden']
 const FACTS = [
   { title: '1974', text: 'Valencia, İspanya' },
   { title: '80+', text: 'ülkede varlık' },

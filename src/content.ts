@@ -21,7 +21,7 @@ export type Section =
   | { kind: 'usp'; items: string[] }
 
 type Look = { slug: string; title: string; short: string; tagline: string; accent: string; tint: string; hero: string; card: string; wide?: string; vista?: string }
-export type Collection = Look & { kind: 'collection'; sections: Section[]; gallery?: string[]; ing?: string }
+export type Collection = Look & { kind: 'collection'; sections: Section[]; ing?: string }
 export type Device = Look & {
   kind: 'device'
   eyebrow: string
@@ -129,7 +129,7 @@ export const featured = [
   { name: 'Power Lift 4D Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'dr-powerlift', alt: 'stock-actives' },
   { name: 'Rose D-Tox Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'dr-rosedtox', alt: 'stock-collections' },
   { name: 'Golden Age Intense Serum', tab: 'Serumlar', slug: 'golden-age-intense-treatment', image: 'golden-serum', alt: 'golden-still' },
-  { name: 'Golden Age Intense Cream', tab: 'Kremler', slug: 'golden-age-intense-treatment', image: 'golden-cream', alt: 'vid-lineup' },
+  { name: 'Golden Age Intense Cream', tab: 'Kremler', slug: 'golden-age-intense-treatment', image: 'golden-cream', alt: 'ge-golden' },
   { name: 'Infinity Cream', tab: 'Kremler', slug: 'infinity-treatment', image: 'dr-infinity', alt: 'dr-set-infinity' },
   { name: 'Sensations Vitamin Shot', tab: 'Serumlar', slug: 'skin-sensations-treatment', image: 'sensations-shot', alt: 'sensations-hydronutri' },
   { name: 'RGnerin Wrinkle Serum', tab: 'Serumlar', slug: 'rgnerin-treatment', image: 'dr-rg-serum', alt: 'dr-set-rgnerin' },
