@@ -180,7 +180,7 @@ function Header() {
                 ))}
               </div>
               <Link to="/aktif-icerikler" className="mega-card tall">
-                <img src={img('ing-infinity-2')} alt="" />
+                <img src={img('ic-infinity-treatment-2')} alt="" />
                 <span>Formüllerin ardındaki bilim</span>
               </Link>
             </div>

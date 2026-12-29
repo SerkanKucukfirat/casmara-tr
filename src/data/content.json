@@ -44,19 +44,19 @@
        "name": "PRO-COLLAGEN",
        "sub": "",
        "desc": "Elastikiyet ve sıkılık görünümüne katkı sağlar.",
-       "image": "ing-golden-age-intense-treatment-2"
+       "image": "ic-golden-age-intense-treatment-2"
       },
       {
        "name": "HYALFIRM®",
        "sub": "",
        "desc": "Yoğun nem ve dolgunluk desteği sunar.",
-       "image": "ing-golden-age-intense-treatment-3"
+       "image": "ic-golden-age-intense-treatment-3"
       },
       {
        "name": "AMINO CORE",
        "sub": "",
        "desc": "Amino asit ve bitkisel aktiflerle cildi destekler.",
-       "image": "ing-golden-age-intense-treatment-4"
+       "image": "ic-golden-age-intense-treatment-4"
       }
      ]
     },
@@ -211,7 +211,7 @@
        "name": "MELATONIN",
        "sub": "",
        "desc": "Cildin gece yenilenme sürecini destekler.",
-       "image": "ing-infinity-treatment-1"
+       "image": "ic-infinity-treatment-1"
       },
       {
        "name": "CHARDONNAY GRAPE EXTRACT",
@@ -223,7 +223,7 @@
        "name": "PERSIAN SILK TREE EXTRACT",
        "sub": "",
        "desc": "Yorgunluk görünümünü azaltmaya ve canlılık kazandırmaya yardımcı olur.",
-       "image": "ing-infinity-treatment-2"
+       "image": "ic-infinity-treatment-2"
       },
       {
        "name": "EDELWEISS",
@@ -346,31 +346,31 @@
        "name": "ECOCERT® CERTIFIED GOJI BERRY",
        "sub": "",
        "desc": "Antioksidan bakım desteğiyle canlı görünüm sağlar.",
-       "image": "ing-goji-treatment-0"
+       "image": "ic-goji-treatment-0"
       },
       {
        "name": "BETAINE",
        "sub": "",
        "desc": "Cildin nem dengesini korumaya yardımcı olur.",
-       "image": "ing-goji-treatment-1"
+       "image": "ic-goji-treatment-1"
       },
       {
        "name": "AVOCADO OIL",
        "sub": "",
        "desc": "Cildi besler, yumuşatır ve bakım desteği sağlar.",
-       "image": "ing-goji-treatment-2"
+       "image": "ic-goji-treatment-2"
       },
       {
        "name": "SHEA BUTTER",
        "sub": "",
        "desc": "Yoğun nem desteğiyle konfor hissini artırır.",
-       "image": "ing-goji-treatment-2"
+       "image": "ic-goji-shea"
       },
       {
        "name": "BAL",
        "sub": "",
        "desc": "Besleyici ve yumuşatıcı bakım desteği sağlar.",
-       "image": "ing-goji-treatment-3"
+       "image": "ic-goji-treatment-3"
       }
      ]
     },
@@ -502,25 +502,25 @@
        "name": "BIOAVAILABLE VITAMINS (A+C+E)",
        "sub": "",
        "desc": "Cildin daha canlı ve aydınlık görünmesini destekler.",
-       "image": "ing-skin-sensations-treatment-0"
+       "image": "ic-skin-sensations-treatment-0"
       },
       {
        "name": "TRACE AVENA COMPLEX",
        "sub": "",
        "desc": "Cildin doğal dengesini destekler.",
-       "image": "ing-skin-sensations-treatment-1"
+       "image": "ic-skin-sensations-treatment-1"
       },
       {
        "name": "24K GOLD",
        "sub": "",
        "desc": "Cilde ışıltılı ve canlı görünüm kazandırmaya yardımcı olur.",
-       "image": "ing-skin-sensations-treatment-2"
+       "image": "ic-skin-sensations-treatment-2"
       },
       {
        "name": "AUREALIS®",
        "sub": "",
        "desc": "Cildin daha enerjik ve taze görünmesini destekler.",
-       "image": "ing-skin-sensations-treatment-3"
+       "image": "ic-skin-sensations-treatment-3"
       }
      ]
     },
@@ -651,25 +651,25 @@
        "name": "ACID COMPLEX",
        "sub": "Glycolic, Salicylic and Lactic Acid",
        "desc": "Cildi arındırır, pürüzsüz ve aydınlık görünüm sağlar.",
-       "image": "ing-rgnerin-treatment-0"
+       "image": "ic-rgnerin-treatment-0"
       },
       {
        "name": "VİTAMİN SHOT",
        "sub": "(Vit. A, B5, B7, E ve F)",
        "desc": "Cilt yenilenmesini ve pürüzsüz görünümü destekler.",
-       "image": "ing-rgnerin-treatment-1"
+       "image": "ic-rgnerin-treatment-1"
       },
       {
        "name": "AMINO-FIRM",
        "sub": "",
        "desc": "Cildin elastikiyetini ve sıkılık görünümünü destekleyen aktif bakım kompleksi.",
-       "image": "ing-rgnerin-treatment-2"
+       "image": "ic-rgnerin-treatment-2"
       },
       {
        "name": "ARGIRELINE PEPTIDE",
        "sub": "",
        "desc": "Mimik çizgilerinin görünümünü azaltmaya yardımcı olur.",
-       "image": "ing-rgnerin-treatment-3"
+       "image": "ic-rgnerin-treatment-3"
       }
      ]
     },
@@ -801,31 +801,31 @@
        "name": "PRO & PREBIOTIC COMPLEX",
        "sub": "",
        "desc": "Cilt bariyerini ve doğal dengesini destekler.",
-       "image": "ing-age-defense-treatment-0"
+       "image": "ic-age-defense-treatment-0"
       },
       {
        "name": "JOJOBA OIL & BEESWAX COMPLEX",
        "sub": "",
        "desc": "Cildi yumuşatır, nem dengesini ve konforu destekler.",
-       "image": "ing-age-defense-treatment-1"
+       "image": "ic-age-defense-treatment-1"
       },
       {
        "name": "DRY OIL COMPLEX",
        "sub": "",
        "desc": "Besleyici yağlarla cildi yumuşatır ve esneklik kazandırır.",
-       "image": "ing-age-defense-treatment-2"
+       "image": "ic-age-defense-treatment-2"
       },
       {
        "name": "POLLU-BLOCK",
        "sub": "",
        "desc": "Cildi çevresel kirliliğe karşı korumaya yardımcı aktif kompleks.",
-       "image": "ing-age-defense-treatment-4"
+       "image": "ic-age-defense-treatment-4"
       },
       {
        "name": "D-PROTECT",
        "sub": "",
        "desc": "Cilt bariyerini destekleyen koruyucu aktif kompleks.",
-       "image": "ing-age-defense-treatment-3"
+       "image": "ic-age-defense-treatment-3"
       }
      ]
     },
@@ -934,25 +934,25 @@
        "name": "MARINE PLASMA (QUINTON SEAWATER)",
        "sub": "",
        "desc": "Mineral desteğiyle nemli ve canlı görünüm sağlar.",
-       "image": "ing-ocean-miracle-treatment-0"
+       "image": "ic-ocean-miracle-treatment-0"
       },
       {
        "name": "HYADISINE",
        "sub": "",
        "desc": "Hyaluronic acid kıyasla %97 daha fazla nem desteği sunar.",
-       "image": "ing-ocean-miracle-treatment-1"
+       "image": "ic-ocean-miracle-treatment-1"
       },
       {
        "name": "WAKAME SEAWEED EXTRACT",
        "sub": "",
        "desc": "Sıkılaşma ve yenilenmiş görünüm sağlamaya yardımcı olur.",
-       "image": "ing-ocean-miracle-treatment-2"
+       "image": "ic-ocean-miracle-treatment-2"
       },
       {
        "name": "JUVENESSENCE®",
        "sub": "",
        "desc": "Yenilenme sürecini ve genç görünümü destekler.",
-       "image": "ing-ocean-miracle-treatment-3"
+       "image": "ic-ocean-miracle-treatment-3"
       }
      ]
     },
@@ -1096,31 +1096,31 @@
        "name": "AZELOGLICINA®",
        "sub": "",
        "desc": "Cildi arındırır ve temiz görünüm kazandırır.",
-       "image": "ing-shine-stop-beautyplan-treatment-0"
+       "image": "ic-shine-stop-beautyplan-treatment-0"
       },
       {
        "name": "LIPACIDE™ C8G",
        "sub": "",
        "desc": "Sebum dengesini ve gözenek görünümünü destekler.",
-       "image": "ing-shine-stop-beautyplan-treatment-1"
+       "image": "ic-shine-stop-beautyplan-treatment-1"
       },
       {
        "name": "SALICYLIC ACID",
        "sub": "",
        "desc": "Gözenekleri arındırır ve sebum dengesine yardımcı olur.",
-       "image": "ing-shine-stop-beautyplan-treatment-2"
+       "image": "ic-shine-stop-beautyplan-treatment-2"
       },
       {
        "name": "PURSLANE EXTRACT",
        "sub": "",
        "desc": "Cildi yatıştırmaya ve sakinleştirmeye yardımcı olur.",
-       "image": "ing-shine-stop-beautyplan-treatment-3"
+       "image": "ic-shine-stop-beautyplan-treatment-3"
       },
       {
        "name": "AMIPORINE®",
        "sub": "",
        "desc": "Cildin nem dengesini destekleyen aktif içerik.",
-       "image": "ing-shine-stop-beautyplan-treatment-5"
+       "image": "ic-shine-stop-beautyplan-treatment-5"
       }
      ]
     },
@@ -1252,19 +1252,19 @@
        "name": "NIACINAMIDE",
        "sub": "",
        "desc": "Cilt tonunu eşitler, leke görünümünü azaltmaya yardımcı olur.",
-       "image": "ing-advanced-nacar-treatment-0"
+       "image": "ic-advanced-nacar-treatment-0"
       },
       {
        "name": "ADVANCED ACID COMPLEX",
        "sub": "Mandelic Acid, Tranexamic Acid, Liposomal Kojic Acid ve Citric Acid",
        "desc": "Aydınlık, pürüzsüz ve eşit tonlu görünümü destekler.",
-       "image": "ing-advanced-nacar-treatment-1"
+       "image": "ic-advanced-nacar-treatment-1"
       },
       {
        "name": "ALLANTOIN",
        "sub": "",
        "desc": "Cildi yatıştırır, nemlendirir ve bariyeri destekler.",
-       "image": "ing-advanced-nacar-treatment-2"
+       "image": "ic-advanced-nacar-treatment-2"
       },
       {
        "name": "STOP SMS AGING",
@@ -1276,7 +1276,7 @@
        "name": "GS LIGHT",
        "sub": "",
        "desc": "Leke görünümünü azaltır, cilt tonunu eşitlemeye yardımcı olur.",
-       "image": "ing-advanced-nacar-treatment-3"
+       "image": "ic-advanced-nacar-treatment-3"
       }
      ]
     },
@@ -1396,31 +1396,31 @@
        "name": "SMART Q10 GPS TECHNOLOGY",
        "sub": "",
        "desc": "Q10 desteğiyle daha canlı ve enerjik görünüm sağlar.",
-       "image": "ing-q10-rescue-nutri-treatment-1"
+       "image": "ic-q10-rescue-nutri-treatment-1"
       },
       {
        "name": "ADVANCED NUTRICARE COMPLEX",
        "sub": "",
        "desc": "Besleyici yağlarla cildi yumuşatır ve konfor sağlar.",
-       "image": "ing-q10-rescue-nutri-treatment-3"
+       "image": "ic-q10-rescue-nutri-treatment-3"
       },
       {
        "name": "CHRONO BALANCE",
        "sub": "",
        "desc": "Gündüz ve gece cilt fonksiyonlarını destekler.",
-       "image": "ing-q10-rescue-nutri-treatment-4"
+       "image": "ic-q10-rescue-nutri-treatment-4"
       },
       {
        "name": "YENİ GENÇLİK",
        "sub": "",
        "desc": "Yaş alma etkilerine karşı cildi destekler.",
-       "image": "ing-q10-rescue-nutri-treatment-2"
+       "image": "ic-q10-rescue-nutri-treatment-2"
       },
       {
        "name": "COSMETIC RADIOFREQUENCY",
        "sub": "",
        "desc": "Cildin doğal yenilenme mekanizmalarını destekler.",
-       "image": "ing-q10-rescue-nutri-treatment-0"
+       "image": "ic-q10-rescue-nutri-treatment-0"
       }
      ]
     },
@@ -1526,31 +1526,31 @@
        "name": "OXYFORCE®",
        "sub": "",
        "desc": "Cilde canlı ve enerjik görünüm desteği sağlar.",
-       "image": "ing-purifying-beautyplan-treatment-2"
+       "image": "ic-purifying-beautyplan-treatment-2"
       },
       {
        "name": "RIBOXYL™",
        "sub": "",
        "desc": "Cildin solunumu destekler, canlı görünüm sağlar.",
-       "image": "ing-purifying-beautyplan-treatment-0"
+       "image": "ic-purifying-beautyplan-treatment-0"
       },
       {
        "name": "CHLORELLA DRONE-TECH",
        "sub": "",
        "desc": "Cilt fonksiyonlarını ve yenilenmiş görünümü destekler.",
-       "image": "ing-purifying-beautyplan-treatment-1"
+       "image": "ic-purifying-beautyplan-treatment-1"
       },
       {
        "name": "D+E CELL COMPLEX",
        "sub": "",
        "desc": "Cildin arınma sürecini destekler.",
-       "image": "ing-purifying-beautyplan-treatment-3"
+       "image": "ic-purifying-beautyplan-treatment-3"
       },
       {
        "name": "OXY-MOVER",
        "sub": "",
        "desc": "Cilde oksijen desteğiyle taze görünüm kazandırır.",
-       "image": "ing-purifying-beautyplan-treatment-4"
+       "image": "ic-purifying-beautyplan-treatment-4"
       }
      ]
     },
@@ -1680,37 +1680,37 @@
        "name": "PURE RETINOL",
        "sub": "",
        "desc": "Cilt yenilenmesini ve kırışıklık görünümünün azalmasını destekler.",
-       "image": "ing-retinol-proage-treatment-0"
+       "image": "ic-retinol-proage-treatment-0"
       },
       {
        "name": "RETI-BOOST",
        "sub": "",
        "desc": "Retinol etkinliğini destekleyen biyoteknolojik komplekstir.",
-       "image": "ing-retinol-proage-treatment-1"
+       "image": "ic-retinol-proage-treatment-1"
       },
       {
        "name": "BAKUCHIOL",
        "sub": "",
        "desc": "Elastikiyet görünümünü destekler, hassasiyet riskini azaltmaya yardımcı olur.",
-       "image": "ing-retinol-proage-treatment-2"
+       "image": "ic-retinol-proage-treatment-2"
       },
       {
        "name": "GROWTH FACTORS",
        "sub": "",
        "desc": "Cilt yenilenmesini destekleyen biyomoleküler bakım teknolojisi.",
-       "image": "ing-retinol-proage-treatment-3"
+       "image": "ic-retinol-proage-treatment-3"
       },
       {
        "name": "STABILIZED VITAMIN C",
        "sub": "",
        "desc": "Aydınlık, canlı ve eşit tonlu görünüm sağlar.",
-       "image": "ing-retinol-proage-treatment-4"
+       "image": "ic-retinol-proage-treatment-4"
       },
       {
        "name": "SQUALANE",
        "sub": "",
        "desc": "Cildi besler, nem bariyerini ve yumuşaklığı destekler.",
-       "image": "ing-retinol-proage-treatment-5"
+       "image": "ic-retinol-proage-treatment-5"
       }
      ]
     },
@@ -1831,19 +1831,19 @@
        "name": "GROWTH FACTORS",
        "sub": "",
        "desc": "Cilt yenilenmesini destekleyen biyomoleküler bakım teknolojisi.",
-       "image": "ing-eye-perfection-beautyplan-treatment-0"
+       "image": "ic-eye-perfection-beautyplan-treatment-0"
       },
       {
        "name": "B-TECH KOMPLEKSİ",
        "sub": "",
        "desc": "Göz çevresinin canlı ve dinlenmiş görünmesini destekler.",
-       "image": "ing-eye-perfection-beautyplan-treatment-2"
+       "image": "ic-eye-perfection-beautyplan-treatment-2"
       },
       {
        "name": "RETINOL-V",
        "sub": "",
        "desc": "İnce çizgi ve kırışıklık görünümünü azaltmaya destek olur.",
-       "image": "ing-eye-perfection-beautyplan-treatment-1"
+       "image": "ic-eye-perfection-beautyplan-treatment-1"
       }
      ]
     },
@@ -3487,7 +3487,7 @@
      "collection": "ocean-miracle-treatment"
     }
    ],
-   "image": "ing-ocean-miracle-treatment-1"
+   "image": "ic-ocean-miracle-treatment-1"
   },
   {
    "name": "Hyaluronic Acid",
@@ -3532,7 +3532,7 @@
      "collection": "eye-perfection-beautyplan-treatment"
     }
    ],
-   "image": "ing-golden-age-intense-treatment-3"
+   "image": "ic-golden-age-intense-treatment-3"
   },
   {
    "name": "Coenzyme Q10",
@@ -3545,7 +3545,7 @@
      "collection": null
     }
    ],
-   "image": "ing-q10-rescue-nutri-treatment-1"
+   "image": "ic-q10-rescue-nutri-treatment-1"
   },
   {
    "name": "Goji Berry Extract (Ecocert certified)",
@@ -3566,7 +3566,7 @@
      "collection": "goji-treatment"
     }
    ],
-   "image": "ing-goji-treatment-0"
+   "image": "ic-goji-treatment-0"
   },
   {
    "name": "Centella Asiatica",
@@ -3620,7 +3620,7 @@
      "collection": "rgnerin-treatment"
     }
    ],
-   "image": "ing-rgnerin-treatment-0"
+   "image": "ic-rgnerin-treatment-0"
   },
   {
    "name": "Persian Silk Tree Extract",
@@ -3633,7 +3633,7 @@
      "collection": "infinity-treatment"
     }
    ],
-   "image": "ing-infinity-treatment-2"
+   "image": "ic-infinity-treatment-2"
   },
   {
    "name": "Niacinamide",
@@ -3650,7 +3650,7 @@
      "collection": "advanced-nacar-treatment"
     }
    ],
-   "image": "ing-advanced-nacar-treatment-0"
+   "image": "ic-advanced-nacar-treatment-0"
   },
   {
    "name": "Exosomes",
@@ -3688,7 +3688,7 @@
      "collection": "retinol-proage-treatment"
     }
    ],
-   "image": "ing-retinol-proage-treatment-0"
+   "image": "ic-retinol-proage-treatment-0"
   },
   {
    "name": "Vitamin B12",
@@ -3718,7 +3718,7 @@
      "collection": "age-defense-treatment"
     }
    ],
-   "image": "ing-age-defense-treatment-0"
+   "image": "ic-age-defense-treatment-0"
   },
   {
    "name": "Bioavailable Vitamin C",
@@ -3743,7 +3743,7 @@
      "collection": "skin-sensations-treatment"
     }
    ],
-   "image": "ing-skin-sensations-treatment-0"
+   "image": "ic-skin-sensations-treatment-0"
   },
   {
    "name": "Eyeseryl",
