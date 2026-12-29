@@ -161,46 +161,25 @@ body {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 2rem clamp(2rem, 6vw, 7rem);
-  align-items: start;
+  align-items: center;
 }
 .ftr-top > p {
   font: 300 clamp(1.7rem, 3vw, 2.9rem) / 1.12 var(--serif);
   letter-spacing: -0.015em;
   max-width: 17em;
 }
-.ftr-top form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-}
-.ftr-top input[type='email'] {
-  min-width: 0;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--plum);
-  border-radius: 0;
-  padding: 0.6rem 0;
-  font-size: 1.05rem;
-}
-.ftr-top input::placeholder {
-  color: var(--plum);
-  opacity: 0.75;
-}
-.ftr-top label,
-.ftr-top form p {
-  grid-column: 1 / -1;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-.ftr-top label {
+.ftr-go {
   display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: flex-end;
 }
-.ftr-top input[type='checkbox'] {
-  accent-color: var(--plum);
-  margin: 0.25em 0 0;
-  flex: none;
+.ftr-go .line {
+  background: none;
+  color: var(--plum);
+}
+.ftr-go .line:hover {
+  color: #fff;
 }
 .ftr h3 {
   font: 600 0.98rem/1.2 var(--sans);
@@ -236,13 +215,8 @@ body {
   .ftr-top {
     grid-template-columns: 1fr;
   }
-}
-@media (max-width: 480px) {
-  .ftr-top form {
-    grid-template-columns: 1fr;
-  }
-  .ftr-top .btn {
-    justify-self: start;
+  .ftr-go {
+    justify-content: flex-start;
   }
 }
 

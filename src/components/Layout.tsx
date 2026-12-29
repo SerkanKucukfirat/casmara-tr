@@ -311,27 +311,18 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 function Footer() {
-  // no newsletter service yet: the form prepares an e-mail, like the contact form
-  const [sent, setSent] = useState(false)
   return (
     <footer className="ftr">
       <div className="wrap ftr-top">
-        <p>Yeni ürünlerden ve profesyonel bakım önerilerinden haberdar olun.</p>
-        <form
-          onSubmit={e => {
-            e.preventDefault()
-            const mail = new FormData(e.currentTarget).get('email')
-            window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Casmara bülten kaydı')}&body=${encodeURIComponent(`Bülten kaydı için e-posta adresim: ${mail}`)}`
-            setSent(true)
-          }}
-        >
-          <input type="email" name="email" required placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" autoComplete="email" />
-          <button className="btn">Abone olun</button>
-          <label>
-            <input type="checkbox" required /> Kişisel verilerimin işlenmesini ve ticari elektronik ileti almayı kabul ediyorum.
-          </label>
-          {sent && <p role="status">E-posta uygulamanız açıldı. Kaydınız, mesajı gönderdiğinizde tamamlanır.</p>}
-        </form>
+        <p>Yeni ürünler ve profesyonel bakım önerileri için bizi takip edin.</p>
+        <div className="ftr-go">
+          <a className="btn" href={CONTACT.instagram} target="_blank" rel="noreferrer">
+            Instagram’da takip edin
+          </a>
+          <a className="btn line" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+            WhatsApp’tan yazın
+          </a>
+        </div>
       </div>
       <div className="wrap ftr-grid">
         <div className="ftr-brand">
