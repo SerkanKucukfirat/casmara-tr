@@ -293,7 +293,43 @@ function Masks() {
   )
 }
 
-const SHELF = ['golden-serum', 'hq-powerlift', 'marine-fresh', 'sensations-shot', 'infinity-cream', 'hq-rosedtox', 'rgnerin-serum', 'q10-pack']
+const SHELF = ['golden-serum', 'dr-powerlift', 'dr-ocean-fresh', 'sensations-shot', 'dr-infinity', 'dr-rosedtox', 'dr-rg-serum', 'q10-pack']
+
+// The boxed cabin treatments, side by side, each in its own landscape. Swipe, drag the bar or use the arrows.
+function Sets() {
+  const rail = useRef<HTMLDivElement>(null)
+  const kits = collections.filter((c): c is Collection => c.kind === 'collection' && c.hero.startsWith('dr-set-'))
+  const go = (dir: 1 | -1) => {
+    const el = rail.current
+    const card = el?.firstElementChild as HTMLElement | null
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: reduced() ? 'auto' : 'smooth' })
+  }
+  return (
+    <section className="sets">
+      <div className="wrap set-head rv">
+        <h2>Kabinde {kits.length} profesyonel bakım seti</h2>
+        <div className="set-nav">
+          <button type="button" aria-label="Önceki set" onClick={() => go(-1)}>
+            <Arrow />
+          </button>
+          <button type="button" aria-label="Sonraki set" onClick={() => go(1)}>
+            <Arrow />
+          </button>
+        </div>
+      </div>
+      <div className="set-rail" ref={rail}>
+        {kits.map(c => (
+          <Link to={`/koleksiyonlar/${c.slug}`} className="set" key={c.slug}>
+            <span>
+              <img src={img(c.hero)} alt="" loading="lazy" width="1600" height="896" />
+            </span>
+            <strong>{c.short}</strong>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function Shelf() {
   const list = SHELF.map(i => featured.find(f => f.image === i)!)
@@ -327,7 +363,7 @@ function Shelf() {
 
 function Skin() {
   const [at, setAt] = useState(0)
-  const pics = ['hero-pink', 'gold-mask-model', 'ocean-pro', 'q10-treatment', 'sensations-hydronutri', 'eye-pro', 'shine-treatment', 'nacar-treatment']
+  const pics = ['dr-model', 'dr-maske-rgnerin', 'dr-maske-re6tense', 'dr-maske-vitamin', 'dr-maske-sensitive', 'dr-maske-gold', 'dr-maske-green', 'dr-maske-novanew']
   return (
     <section className="skin">
       <div className="wrap sk-grid">
@@ -415,6 +451,7 @@ export default function Home() {
       <Closer />
       <Protocol />
       <Masks />
+      <Sets />
       <Years />
       <Shelf />
       <Skin />

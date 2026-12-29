@@ -20,7 +20,7 @@ export type Section =
   | { kind: 'cta'; text: string; button: string }
   | { kind: 'usp'; items: string[] }
 
-type Look = { slug: string; title: string; short: string; tagline: string; accent: string; tint: string; hero: string; card: string; wide?: string }
+type Look = { slug: string; title: string; short: string; tagline: string; accent: string; tint: string; hero: string; card: string; wide?: string; vista?: string }
 export type Collection = Look & { kind: 'collection'; sections: Section[]; gallery?: string[]; ing?: string }
 export type Device = Look & {
   kind: 'device'
@@ -119,20 +119,20 @@ export const milestones = [
 
 // Home "öne çıkanlar" rail: only products we have a real packshot for; the alt picture shows on hover.
 export const featured = [
-  { name: 'Power Lift 4D Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'hq-powerlift', alt: 'stock-actives' },
-  { name: 'Rose D-Tox Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'hq-rosedtox', alt: 'stock-collections' },
+  { name: 'Power Lift 4D Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'dr-powerlift', alt: 'stock-actives' },
+  { name: 'Rose D-Tox Super Concentrate', tab: 'Serumlar', slug: 'super-konsantre-serumlar', image: 'dr-rosedtox', alt: 'stock-collections' },
   { name: 'Golden Age Intense Serum', tab: 'Serumlar', slug: 'golden-age-intense-treatment', image: 'golden-serum', alt: 'golden-still' },
   { name: 'Golden Age Intense Cream', tab: 'Kremler', slug: 'golden-age-intense-treatment', image: 'golden-cream', alt: 'vid-lineup' },
-  { name: 'Infinity Cream', tab: 'Kremler', slug: 'infinity-treatment', image: 'infinity-cream', alt: 'infinity-hero-tr' },
+  { name: 'Infinity Cream', tab: 'Kremler', slug: 'infinity-treatment', image: 'dr-infinity', alt: 'dr-set-infinity' },
   { name: 'Sensations Vitamin Shot', tab: 'Serumlar', slug: 'skin-sensations-treatment', image: 'sensations-shot', alt: 'sensations-hydronutri' },
-  { name: 'RGnerin Wrinkle Serum', tab: 'Serumlar', slug: 'rgnerin-treatment', image: 'rgnerin-serum', alt: 'rgnerin-treatment' },
-  { name: 'Marine Plasma Fresh Serum', tab: 'Serumlar', slug: 'ocean-miracle-treatment', image: 'marine-fresh', alt: 'ocean-pro' },
+  { name: 'RGnerin Wrinkle Serum', tab: 'Serumlar', slug: 'rgnerin-treatment', image: 'dr-rg-serum', alt: 'dr-set-rgnerin' },
+  { name: 'Marine Plasma Fresh Serum', tab: 'Serumlar', slug: 'ocean-miracle-treatment', image: 'dr-ocean-fresh', alt: 'ocean-pro' },
   { name: 'Q10 Rescue Intensive Nutri Cream', tab: 'Kremler', slug: 'q10-rescue-nutri-treatment', image: 'q10-pack', alt: 'q10-treatment' },
-  { name: 'Clarifying Concentrated Serum', tab: 'Serumlar', slug: 'advanced-nacar-treatment', image: 'serum-lightening', alt: 'nacar-treatment' },
-  { name: '3 in 1 Deep Cleanser', tab: 'Temizleyiciler', slug: 'temizleme-serisi', image: 'cleanser-deep', alt: 'cleansers-banner' },
-  { name: 'Three Action Peel Renewal Serum', tab: 'Temizleyiciler', slug: 'temizleme-serisi', image: 'hq-three-action', alt: 'cleansers-banner' },
-  { name: 'Hydra Lifting Nutri Firming Cream', tab: 'Kremler', slug: 'ocean-miracle-treatment', image: 'hq-nutri-firming', alt: 'kit-ocean-miracle-treatment' },
-  { name: 'RGnerin Nutri+ Rich Wrinkle Cream', tab: 'Kremler', slug: 'rgnerin-treatment', image: 'hq-rg-nutri', alt: 'kit-rgnerin-treatment' },
+  { name: 'Clarifying Concentrated Serum', tab: 'Serumlar', slug: 'advanced-nacar-treatment', image: 'dr-light-serum', alt: 'nacar-treatment' },
+  { name: '3 in 1 Deep Cleanser', tab: 'Temizleyiciler', slug: 'temizleme-serisi', image: 'dr-deep', alt: 'dr-temizleyiciler' },
+  { name: 'Three Action Peel Renewal Serum', tab: 'Temizleyiciler', slug: 'temizleme-serisi', image: 'dr-three', alt: 'dr-temizleyiciler' },
+  { name: 'Hydra Lifting Nutri Firming Cream', tab: 'Kremler', slug: 'ocean-miracle-treatment', image: 'hq-nutri-firming', alt: 'dr-set-ocean' },
+  { name: 'RGnerin Nutri+ Rich Wrinkle Cream', tab: 'Kremler', slug: 'rgnerin-treatment', image: 'dr-rg-nutri', alt: 'dr-set-rgnerin' },
   { name: 'Purifying Cleanser', tab: 'Temizleyiciler', slug: 'purifying-beautyplan-treatment', image: 'purifying-cleanser', alt: 'purifying-still' },
   { name: 'Eye Contour', tab: 'Kremler', slug: 'eye-perfection-beautyplan-treatment', image: 'eye-retail', alt: 'eye-pro' },
 ]
@@ -166,39 +166,39 @@ export type Scene = { hue: Hue; image: string; fit: Fit; pos?: string }
 // `lines`: how the long name breaks over the hero; `mask`: the picture that shows the mask of this treatment on a face
 export const SCENES: Record<string, Scene & { lines: [string, string?]; mask?: string }> = {
   'golden-age-intense-treatment': { hue: 'golden', image: 'golden-cream', fit: 'pack', lines: ['Golden Age', 'Intense Treatment'] },
-  'infinity-treatment': { hue: 'infinity', image: 'infinity-cream', fit: 'pack', lines: ['Infinity', 'Treatment'], mask: 'infinity-pro' },
-  'goji-treatment': { hue: 'goji', image: 'ct-goji-nutri', fit: 'pack', lines: ['Goji', 'Treatment'], mask: 'goji-treatment' },
+  'infinity-treatment': { hue: 'infinity', image: 'dr-infinity', fit: 'pack', lines: ['Infinity', 'Treatment'], mask: 'infinity-pro' },
+  'goji-treatment': { hue: 'goji', image: 'dr-goji-nutri', fit: 'pack', lines: ['Goji', 'Treatment'], mask: 'goji-treatment' },
   'skin-sensations-treatment': { hue: 'sensations', image: 'sensations-shot', fit: 'pack', lines: ['Skin Sensations', 'Treatment'] },
-  'rgnerin-treatment': { hue: 'rgnerin', image: 'hq-rg-hydronutri', fit: 'pack', lines: ['RGnerin', 'Treatment'], mask: 'rgnerin-treatment' },
-  'age-defense-treatment': { hue: 'agedefense', image: 'hq-agedef', fit: 'pack', lines: ['Age Defense', 'Treatment'], mask: 'age-defense-pro' },
-  'ocean-miracle-treatment': { hue: 'ocean', image: 'hq-marine-rich', fit: 'pack', lines: ['Ocean Miracle', 'Treatment'], mask: 'ocean-pro' },
+  'rgnerin-treatment': { hue: 'rgnerin', image: 'dr-rg-serum', fit: 'pack', lines: ['RGnerin', 'Treatment'], mask: 'rgnerin-treatment' },
+  'age-defense-treatment': { hue: 'agedefense', image: 'dr-agedef', fit: 'pack', lines: ['Age Defense', 'Treatment'], mask: 'age-defense-pro' },
+  'ocean-miracle-treatment': { hue: 'ocean', image: 'dr-ocean-rich', fit: 'pack', lines: ['Ocean Miracle', 'Treatment'], mask: 'ocean-pro' },
   'shine-stop-beautyplan-treatment': { hue: 'shine', image: 'ct-shine-matte', fit: 'pack', lines: ['Shine Stop', 'Beautyplan Treatment'], mask: 'shine-treatment' },
-  'advanced-nacar-treatment': { hue: 'nacar', image: 'ct-clar-cream', fit: 'pack', lines: ['Advanced Nácar', 'Treatment'], mask: 'nacar-treatment' },
+  'advanced-nacar-treatment': { hue: 'nacar', image: 'dr-light-aile', fit: 'pack', lines: ['Advanced Nácar', 'Treatment'], mask: 'nacar-treatment' },
   'q10-rescue-nutri-treatment': { hue: 'q10', image: 'q10-pack', fit: 'pack', lines: ['Q10 Rescue', 'Nutri Treatment'], mask: 'q10-treatment' },
-  'purifying-beautyplan-treatment': { hue: 'purifying', image: 'ct-oxy-nour', fit: 'pack', lines: ['Purifying', 'Beautyplan Treatment'] },
-  'retinol-proage-treatment': { hue: 'retinol', image: 'cat-p-retinol-20', fit: 'pack', lines: ['Retinol Proage', 'Treatment'] },
+  'purifying-beautyplan-treatment': { hue: 'purifying', image: 'dr-oxy-hydronutri', fit: 'pack', lines: ['Purifying', 'Beautyplan Treatment'] },
+  'retinol-proage-treatment': { hue: 'retinol', image: 'dr-retinol-gunduz', fit: 'pack', lines: ['Retinol Proage', 'Treatment'] },
   'eye-perfection-beautyplan-treatment': { hue: 'eye', image: 'eye-retail', fit: 'pack', lines: ['Eye Perfection', 'Beautyplan Treatment'], mask: 'eye-pro' },
-  'super-konsantre-serumlar': { hue: 'serum', image: 'hq-powerlift', fit: 'pack', lines: ['Süper Konsantre', 'Serumlar'] },
-  'temizleme-serisi': { hue: 'temizleme', image: 'cleanser-deep', fit: 'pack', lines: ['Temizleme', 'Serisi'] },
+  'super-konsantre-serumlar': { hue: 'serum', image: 'dr-powerlift', fit: 'pack', lines: ['Süper Konsantre', 'Serumlar'] },
+  'temizleme-serisi': { hue: 'temizleme', image: 'dr-deep', fit: 'pack', lines: ['Temizleme', 'Serisi'] },
   'profesyonel-kimyasal-peeling': { hue: 'peeling', image: 'peel-case', fit: 'pack', lines: ['Profesyonel', 'Kimyasal Peeling'] },
-  'algae-peel-off-maske-koleksiyonu': { hue: 'maske', image: 'gold-mask-model', fit: 'cover', pos: '58% 50%', lines: ['Algae Peel-Off', 'Maske Koleksiyonu'] },
+  'algae-peel-off-maske-koleksiyonu': { hue: 'maske', image: 'dr-maske-gold', fit: 'cover', pos: '50% 50%', lines: ['Algae Peel-Off', 'Maske Koleksiyonu'] },
   'masaj-gozlugu': { hue: 'gozluk', image: 'ct-glasses', fit: 'cover', pos: '60% 20%', lines: ['Masaj', 'Gözlüğü'] },
 }
 
 export const LISTING_SCENES: Record<string, Scene> = {
-  'atopik-cilt': { hue: 'jel', image: 'stock-concerns', fit: 'cover', pos: '50% 38%' },
-  'kuru-cilt': { hue: 'ocean', image: 'vid-massage', fit: 'cover', pos: '50% 45%' },
-  'yagli-cilt': { hue: 'purifying', image: 'cat-glasses-model', fit: 'cover', pos: '50% 38%' },
-  'karma-cilt': { hue: 'sensations', image: 'gold-mask-model', fit: 'cover', pos: '58% 50%' },
-  'hassas-cilt': { hue: 'golden', image: 'hero-pink', fit: 'cover', pos: '20% 40%' },
-  'olgun-cilt': { hue: 'q10', image: 'q10-banner', fit: 'cover', pos: '14% 50%' },
-  'akneye-egilimli-cilt': { hue: 'temizleme', image: 'advisor', fit: 'cover', pos: '92% 50%' },
-  'lekeli-cilt': { hue: 'rgnerin', image: 'rgnerin-banner', fit: 'cover', pos: '84% 50%' },
+  'atopik-cilt': { hue: 'jel', image: 'dr-model', fit: 'cover', pos: '50% 22%' },
+  'kuru-cilt': { hue: 'ocean', image: 'dr-maske-rgnerin', fit: 'cover', pos: '50% 50%' },
+  'yagli-cilt': { hue: 'purifying', image: 'dr-maske-re6tense', fit: 'cover', pos: '50% 50%' },
+  'karma-cilt': { hue: 'sensations', image: 'dr-maske-vitamin', fit: 'cover', pos: '50% 50%' },
+  'hassas-cilt': { hue: 'golden', image: 'dr-maske-sensitive', fit: 'cover', pos: '50% 50%' },
+  'olgun-cilt': { hue: 'q10', image: 'dr-maske-gold', fit: 'cover', pos: '50% 50%' },
+  'akneye-egilimli-cilt': { hue: 'temizleme', image: 'dr-maske-green', fit: 'cover', pos: '50% 50%' },
+  'lekeli-cilt': { hue: 'rgnerin', image: 'dr-maske-novanew', fit: 'cover', pos: '50% 50%' },
   'goz-cevresi-bakimi': { hue: 'eye', image: 'eye-banner', fit: 'cover', pos: '18% 50%' },
   'nemlendirici-yuz-kremleri': { hue: 'ocean', image: 'hq-hydro-firming', fit: 'pack' },
   'besleyici-yuz-kremleri': { hue: 'q10', image: 'q10-pack', fit: 'pack' },
-  'yuz-temizleyicileri': { hue: 'temizleme', image: 'cleanser-balancing', fit: 'pack' },
-  serumlar: { hue: 'serum', image: 'hq-powerlift', fit: 'pack' },
+  'yuz-temizleyicileri': { hue: 'temizleme', image: 'dr-detox', fit: 'pack' },
+  serumlar: { hue: 'serum', image: 'dr-powerlift', fit: 'pack' },
 }
 const ACTIVE_HUES: Hue[] = ['ocean', 'golden', 'q10', 'goji', 'purifying', 'sensations', 'jel', 'nacar', 'golden', 'retinol', 'rgnerin', 'agedefense', 'sensations', 'eye', 'infinity']
 export const activeHue = (a: Active) => ACTIVE_HUES[actives.indexOf(a) % ACTIVE_HUES.length]

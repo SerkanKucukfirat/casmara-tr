@@ -1429,3 +1429,58 @@ h2 + .bl {
     position: static;
   }
 }
+
+/* ---------- the boxed treatment in its landscape ---------- */
+.vista {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: clamp(56px, 7vw, 110px);
+}
+.gl .whole img {
+  object-fit: contain;
+}
+.vs {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2400 / 1308;
+  max-height: 100svh;
+  width: 100%;
+}
+.vs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+  transform-origin: 78% 50%;
+}
+.vs-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+.vs-copy h2 {
+  max-width: 5em;
+  font: 300 clamp(2rem, 4.4vw, 5rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.vs-copy p {
+  margin-top: 1rem;
+}
+.ph-pic img.shot {
+  object-fit: contain;
+  object-position: 50% 50%;
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .vs {
+    aspect-ratio: 1600 / 896;
+  }
+  .vs-copy {
+    position: static;
+    padding-block: 1.4rem 0;
+  }
+}

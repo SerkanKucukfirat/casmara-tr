@@ -5,7 +5,7 @@ import { SCENES, actName, bySlug, collections, img, phrase, section, type Collec
 import { useReveal } from '../components/motion'
 import { Packs } from '../components/packs'
 import { Closer, Protocol } from '../components/scenes'
-import { Ask, Facts, Lit, Next, Phases, Stage, field, useScene } from '../components/stage'
+import { Ask, Facts, Lit, Next, Phases, Vista, Stage, field, useScene } from '../components/stage'
 import { Faqs, Marquee } from '../components/ui'
 import NotFound from './NotFound'
 
@@ -52,6 +52,9 @@ function Effects({ title, items, hue }: { title: string; items: { title: string;
 }
 
 // Photographs of the range drift sideways against the scroll.
+// pack shots on white are shown whole, photographs fill their frame
+const WHOLE = /^dr-(deep|three|oksijen|golden-uclu|peel-ikili)/
+
 function Gallery({ pics }: { pics: string[] }) {
   const ref = useRef<HTMLElement>(null)
   useScene(ref, el => {
@@ -63,7 +66,7 @@ function Gallery({ pics }: { pics: string[] }) {
   return (
     <section className={`gl adet${pics.length}`} ref={ref}>
       {pics.map(p => (
-        <span key={p}>
+        <span key={p} className={WHOLE.test(p) ? 'whole' : undefined}>
           <img src={img(p)} alt="" loading="lazy" />
         </span>
       ))}
@@ -126,6 +129,16 @@ function DevicePage({ d }: { d: Device }) {
   )
 }
 
+// one bottle per step, in the order the protocol names them
+const PEEL_SHOTS = [
+  { image: 'dr-peel-lotion' },
+  { image: 'dr-peel-ikili' },
+  { image: 'dr-peel-notr' },
+  { image: 'dr-peel-hs' },
+  { image: 'dr-maske-sensitive', photo: true },
+  { image: 'dr-light-spf' },
+]
+
 function TreatmentPage({ c }: { c: Collection }) {
   const s = SCENES[c.slug]
   const hero = section(c, 'hero')
@@ -139,7 +152,7 @@ function TreatmentPage({ c }: { c: Collection }) {
   const [first = '', ...rest] = hero?.desc ?? []
   const sub = hero?.subtitle || c.tagline
   const at = protocol?.steps.findIndex(x => x.title === 'MASKE') ?? -1
-  const kit = c.hero.startsWith('kit-') || !protocol ? c.hero : (c.wide ?? c.hero)
+  const kit = c.hero.startsWith('dr-set-') || !protocol ? c.hero : (c.wide ?? c.hero)
   const pics = [c.wide, ...(c.gallery ?? [])].filter((p): p is string => !!p && ![s.image, s.mask, kit].includes(p)).slice(0, 3)
   return (
     <>
@@ -159,6 +172,14 @@ function TreatmentPage({ c }: { c: Collection }) {
           {!!hero?.benefits.length && <Facts items={hero.benefits.map(b => ({ title: b }))} />}
         </div>
       </section>
+      {c.vista && (
+        <Vista
+          wide={c.vista}
+          close={c.hero.startsWith('dr-') ? c.hero : c.wide ?? c.vista}
+          title={c.short}
+          text={c.hero.startsWith('dr-set-') ? 'Profesyonel bakım seti' : c.slug === 'temizleme-serisi' ? 'Günlük kullanım ve kabin boyları' : 'Profesyonel peeling seti'}
+        />
+      )}
       {golden ? (
         <div className="scenes">
           <Closer />
@@ -174,6 +195,7 @@ function TreatmentPage({ c }: { c: Collection }) {
               hue={s.hue}
               image={kit}
               mask={s.mask && at >= 0 ? { image: s.mask, at } : undefined}
+              shots={c.slug === 'profesyonel-kimyasal-peeling' ? PEEL_SHOTS : undefined}
             />
           )}
         </>

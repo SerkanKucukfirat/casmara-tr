@@ -32,13 +32,13 @@
        "name": "EXOSOME TECHNOLOGY",
        "sub": "",
        "desc": "Cildin yenilenmesini destekler; daha canlı, sıkı ve aydınlık bir görünüm sağlar.",
-       "image": "ing-golden-age-intense-treatment-0"
+       "image": "dr-ing-ekzozom"
       },
       {
        "name": "POLYNUCLEOTIDES",
        "sub": "",
        "desc": "Cildin daha güçlü ve yoğun görünmesini destekler.",
-       "image": "ing-golden-age-intense-treatment-1"
+       "image": "dr-ing-polinukleotid"
       },
       {
        "name": "PRO-COLLAGEN",
@@ -133,7 +133,7 @@
         "Sıkılık desteği",
         "Tüm cilt tiplerine uygun"
        ],
-       "image": "cat-p-golden-0"
+       "image": "dr-golden-eye"
       },
       {
        "name": "Golden Age Intense Ampoule (10 adet x 5 ml)",
@@ -145,7 +145,7 @@
         "Canlı görünüm kazandırır",
         "Tüm cilt tiplerine uygun"
        ],
-       "image": "cat-p-golden-1"
+       "image": "dr-golden-ampul"
       }
      ]
     },
@@ -168,16 +168,16 @@
    "short": "Golden Age",
    "accent": "#b9787f",
    "tint": "#f7e8e7",
-   "hero": "kit-golden-age-intense-treatment",
+   "hero": "dr-set-golden",
    "card": "golden-still",
    "wide": "golden-banner",
    "gallery": [
-    "golden-hero-tr",
-    "gold-mask-model",
+    "dr-golden-uclu",
     "golden-lab"
    ],
    "ing": "ing-golden",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-golden"
   },
   {
    "title": "Infinity Treatment",
@@ -205,7 +205,7 @@
        "name": "GROWTH FACTOR",
        "sub": "",
        "desc": "Cilt yenilenmesini destekleyen biyoteknolojik aktif kompleks.",
-       "image": "ing-infinity-treatment-0"
+       "image": "dr-ing-buyume"
       },
       {
        "name": "MELATONIN",
@@ -217,7 +217,7 @@
        "name": "CHARDONNAY GRAPE EXTRACT",
        "sub": "",
        "desc": "Antioksidan etkisiyle cildi çevresel faktörlere karşı destekler.",
-       "image": "ing-infinity-treatment-4"
+       "image": "dr-ing-uzum"
       },
       {
        "name": "PERSIAN SILK TREE EXTRACT",
@@ -229,7 +229,7 @@
        "name": "EDELWEISS",
        "sub": "",
        "desc": "Cildin korunmasına yardımcı antioksidan bitki özü.",
-       "image": "ing-infinity-treatment-3"
+       "image": "dr-ing-edelvays"
       }
      ]
     },
@@ -287,7 +287,7 @@
         "Elastikiyet görünümünü destekler",
         "Tüm cilt tiplerine uygun"
        ],
-       "image": "infinity-cream"
+       "image": "dr-infinity"
       }
      ]
     },
@@ -310,14 +310,15 @@
    "short": "Infinity",
    "accent": "#8d5f88",
    "tint": "#f3e9f2",
-   "hero": "kit-infinity-treatment",
-   "card": "infinity-cream",
+   "hero": "dr-set-infinity",
+   "card": "dr-infinity",
    "wide": "infinity-pro",
    "gallery": [
     "infinity-eye"
    ],
    "ing": "ing-infinity",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-infinity"
   },
   {
    "title": "Goji Treatment",
@@ -422,7 +423,7 @@
         "Nem desteği",
         "Tüm cilt tiplerine uygun"
        ],
-       "image": "ct-goji-serum"
+       "image": "dr-goji-serum"
       },
       {
        "name": "Hydro Balancing Cream 50 ml",
@@ -434,7 +435,7 @@
         "Daha canlı görünüm",
         "Normal ve karma ciltler için uygun"
        ],
-       "image": "ct-goji-hydro"
+       "image": "dr-goji-hydro"
       },
       {
        "name": "Nutri Balancing Cream 50 ml",
@@ -446,7 +447,7 @@
         "Cilt bariyeri desteği",
         "Kuru ve çok kuru ciltler için uygun"
        ],
-       "image": "ct-goji-nutri"
+       "image": "dr-goji-nutri"
       }
      ]
     },
@@ -469,10 +470,11 @@
    "short": "Goji",
    "accent": "#b5473f",
    "tint": "#f8ebe8",
-   "hero": "kit-goji-treatment",
-   "card": "goji-treatment",
+   "hero": "dr-set-goji",
+   "card": "dr-goji-nutri",
    "wide": "goji-still",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-goji"
   },
   {
    "title": "Skin Sensations Treatment",
@@ -618,9 +620,10 @@
    "short": "Skin Sensations",
    "accent": "#c08a3e",
    "tint": "#f8efe2",
-   "hero": "kit-skin-sensations-treatment",
+   "hero": "dr-set-sensations",
    "card": "sensations-shot",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-sensations"
   },
   {
    "title": "RGnerin Treatment",
@@ -719,7 +722,7 @@
         "Yoğun nem desteği sağlar",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "rgnerin-serum"
+       "image": "dr-rg-serum"
       },
       {
        "name": "Hydro-Nutri Wrinkle Cream 50 ml",
@@ -731,7 +734,7 @@
         "Daha dolgun görünüm",
         "Normal ve kuru cilt tipleri için uygundur"
        ],
-       "image": "hq-rg-hydronutri"
+       "image": "dr-rg-hydronutri"
       },
       {
        "name": "Nutri+ Rich Wrinkle Cream 50 ml",
@@ -744,7 +747,7 @@
         "Yoğun nem ve konfor sağlar",
         "Kuru ve çok kuru ciltler için uygundur"
        ],
-       "image": "hq-rg-nutri"
+       "image": "dr-rg-nutri"
       }
      ]
     },
@@ -767,9 +770,10 @@
    "short": "RGnerin",
    "accent": "#8579ad",
    "tint": "#efedf6",
-   "hero": "kit-rgnerin-treatment",
-   "card": "rgnerin-serum",
-   "kind": "collection"
+   "hero": "dr-set-rgnerin",
+   "card": "dr-rg-serum",
+   "kind": "collection",
+   "vista": "dr-sahne-rgnerin"
   },
   {
    "title": "Age Defense Treatment",
@@ -875,7 +879,7 @@
         "Anti-aging etki sağlar",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "hq-agedef"
+       "image": "dr-agedef"
       }
      ]
     },
@@ -898,10 +902,11 @@
    "short": "Age Defense",
    "accent": "#a98c74",
    "tint": "#f5efe9",
-   "hero": "kit-age-defense-treatment",
-   "card": "age-defense-pro",
+   "hero": "dr-set-agedefense",
+   "card": "dr-agedef",
    "wide": "age-defense-secrets",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-agedefense"
   },
   {
    "title": "Ocean Miracle Treatment",
@@ -1000,7 +1005,7 @@
         "Elastikiyet görünümünü destekler",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "marine-fresh"
+       "image": "dr-ocean-fresh"
       },
       {
        "name": "Marine Plasma Rich Serum 50 ml",
@@ -1012,7 +1017,7 @@
         "Elastikiyet görünümünü destekler",
         "Kuru ve çok kuru cilt tiplerine uygundur"
        ],
-       "image": "hq-marine-rich"
+       "image": "dr-ocean-rich"
       },
       {
        "name": "Hydro Firming Cream 50 ml",
@@ -1060,9 +1065,10 @@
    "short": "Ocean Miracle",
    "accent": "#5a8b9b",
    "tint": "#e9f1f3",
-   "hero": "kit-ocean-miracle-treatment",
-   "card": "marine-fresh",
-   "kind": "collection"
+   "hero": "dr-set-ocean",
+   "card": "dr-ocean-fresh",
+   "kind": "collection",
+   "vista": "dr-sahne-ocean"
   },
   {
    "title": "Shine Stop Beautyplan Treatment",
@@ -1214,10 +1220,11 @@
    "short": "Shine Stop",
    "accent": "#7c7b80",
    "tint": "#efeff0",
-   "hero": "kit-shine-stop-beautyplan-treatment",
+   "hero": "dr-set-shine",
    "card": "shine-still",
    "wide": "shine-still",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-shine"
   },
   {
    "title": "Advanced Nácar Treatment",
@@ -1323,7 +1330,7 @@
         "Anti-aging bakım",
         "SPF 50"
        ],
-       "image": "ct-clar-cream"
+       "image": "dr-light-spf"
       },
       {
        "name": "Clarifying Concentrated Serum 30 ml",
@@ -1335,7 +1342,7 @@
         "Cilt tonunu dengeler",
         "Anti-aging bakım"
        ],
-       "image": "serum-lightening"
+       "image": "dr-light-serum"
       }
      ]
     },
@@ -1358,9 +1365,10 @@
    "short": "Advanced Nácar",
    "accent": "#a39079",
    "tint": "#f4efe8",
-   "hero": "kit-advanced-nacar-treatment",
-   "card": "nacar-treatment",
-   "kind": "collection"
+   "hero": "dr-set-nacar",
+   "card": "dr-light-aile",
+   "kind": "collection",
+   "vista": "dr-sahne-nacar"
   },
   {
    "title": "Q10 Rescue Nutri Treatment",
@@ -1486,10 +1494,11 @@
    "short": "Q10 Rescue",
    "accent": "#b08a3c",
    "tint": "#f6efe0",
-   "hero": "kit-q10-rescue-nutri-treatment",
+   "hero": "dr-set-q10",
    "card": "q10-pack",
    "wide": "q10-banner",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-q10"
   },
   {
    "title": "Purifying Beautyplan Treatment",
@@ -1594,7 +1603,7 @@
         "Yoğun nem desteği sunar",
         "Tüm cilt tipleri için uygundur"
        ],
-       "image": "ct-oxy-serum"
+       "image": "dr-oxy-serum"
       },
       {
        "name": "Oxygenating Moisturizing Cream 50 ml",
@@ -1606,7 +1615,7 @@
         "Hafif dokuya sahiptir",
         "Normal ve karma ciltler için uygundur"
        ],
-       "image": "ct-oxy-moist"
+       "image": "dr-oxy-hydro"
       },
       {
        "name": "Oxygenating Nourishing Cream 50 ml",
@@ -1618,7 +1627,7 @@
         "Cilt konforunu destekler",
         "Kuru ve normal ciltler için uygundur"
        ],
-       "image": "ct-oxy-nour"
+       "image": "dr-oxy-hydronutri"
       }
      ]
     },
@@ -1640,9 +1649,10 @@
    "short": "Purifying",
    "accent": "#6f9a83",
    "tint": "#eaf2ed",
-   "hero": "kit-purifying-beautyplan-treatment",
-   "card": "purifying-cleanser",
-   "kind": "collection"
+   "hero": "dr-set-purifying",
+   "card": "dr-oxy-hydronutri",
+   "kind": "collection",
+   "vista": "dr-sahne-purifying"
   },
   {
    "title": "Retinol Proage Treatment",
@@ -1754,7 +1764,7 @@
         "Koyu leke ve kırışıklık görünümünü azaltmaya yardımcı olur",
         "Tüm cilt tipleri için uygundur"
        ],
-       "image": "cat-p-retinol-19"
+       "image": "dr-retinol-gunduz"
       },
       {
        "name": "Retinol Proage Renewal Night Cream - 0.15% & 0.30% 30 ml",
@@ -1767,7 +1777,7 @@
         "Cildi sıkılaştırmaya ve nemlendirmeye yardımcı olur",
         "Tüm cilt tipleri için uygundur"
        ],
-       "image": "cat-p-retinol-20"
+       "image": "dr-retinol-gece"
       }
      ]
     },
@@ -1790,9 +1800,10 @@
    "short": "Retinol Proage",
    "accent": "#5c2440",
    "tint": "#f2e8ec",
-   "hero": "kit-retinol-proage-treatment",
-   "card": "kit-retinol-proage-treatment",
-   "kind": "collection"
+   "hero": "dr-set-retinol",
+   "card": "dr-retinol-gunduz",
+   "kind": "collection",
+   "vista": "dr-sahne-retinol"
   },
   {
    "title": "Eye Perfection Beautyplan Treatment",
@@ -1885,7 +1896,7 @@
         "Göz çevresi kırışıklık görünümünü azaltmaya yardımcı olur",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "hq-eye-correct"
+       "image": "dr-eye-perfect"
       },
       {
        "name": "Eye Contour Anti-Puffiness & Dark Circles 15 ml",
@@ -1897,7 +1908,7 @@
         "Göz altı şişliği görünümünü azaltır",
         "Tüm cilt tipleri için uygundur"
        ],
-       "image": "hq-eye-perfect"
+       "image": "dr-eye-correct"
       }
      ]
     },
@@ -1920,10 +1931,11 @@
    "short": "Eye Perfection",
    "accent": "#868a96",
    "tint": "#eef0f3",
-   "hero": "kit-eye-perfection-beautyplan-treatment",
+   "hero": "dr-set-eye",
    "card": "eye-retail",
    "wide": "eye-retail",
-   "kind": "collection"
+   "kind": "collection",
+   "vista": "dr-sahne-eye"
   },
   {
    "title": "Süper Konsantre Serumlar",
@@ -1993,7 +2005,7 @@
         "Yoğun nem ve dolgunluk sağlar",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "hq-powerlift"
+       "image": "dr-powerlift"
       },
       {
        "name": "Rose D-Tox Super Concentrate",
@@ -2006,7 +2018,7 @@
         "Yorgun cilt görünümünü destekler",
         "Tüm cilt tiplerine uygundur"
        ],
-       "image": "hq-rosedtox"
+       "image": "dr-rosedtox"
       }
      ]
     },
@@ -2049,8 +2061,8 @@
    "short": "Süper Konsantre Serumlar",
    "accent": "#6c4a86",
    "tint": "#f0eaf4",
-   "hero": "hq-powerlift",
-   "card": "hq-powerlift",
+   "hero": "dr-powerlift",
+   "card": "dr-powerlift",
    "kind": "collection"
   },
   {
@@ -2087,7 +2099,7 @@
         "label": "İçerik",
         "value": "Green Tea Extract, Silk Protein Peptides"
        },
-       "image": "cat-deep-cleanser"
+       "image": "dr-deep"
       },
       {
        "name": "Detox Cleanser",
@@ -2104,7 +2116,7 @@
         "label": "İçerik",
         "value": "Salicylic Acid, Purslane Extract"
        },
-       "image": "cat-detox-cleanser"
+       "image": "dr-detox"
       },
       {
        "name": "Three Action Peeling",
@@ -2121,7 +2133,7 @@
         "label": "İçerik",
         "value": "Glycolic Acid, Lactic Acid, Salicylic Acid"
        },
-       "image": "hq-three-action"
+       "image": "dr-three"
       },
       {
        "name": "Oxygenating Mask",
@@ -2138,7 +2150,7 @@
         "label": "İçerik",
         "value": "Riboxyl®, Avocado Oil, Surfactant"
        },
-       "image": "ct-oxymask"
+       "image": "dr-oksijen-50"
       }
      ]
     },
@@ -2160,10 +2172,15 @@
    "short": "Temizleme Serisi",
    "accent": "#7e9a83",
    "tint": "#edf3ee",
-   "hero": "cleansers-banner",
-   "card": "cleanser-deep",
-   "wide": "cleanser-balancing",
-   "kind": "collection"
+   "hero": "dr-temizleyiciler",
+   "card": "dr-deep",
+   "kind": "collection",
+   "vista": "dr-sahne-temizleme",
+   "gallery": [
+    "dr-deep-500",
+    "dr-three-500",
+    "dr-oksijen-150"
+   ]
   },
   {
    "title": "Profesyonel Kimyasal Peeling",
@@ -2203,7 +2220,7 @@
         "label": "Aktif Asitler",
         "value": "Pyruvic Acid %15, Succinic Acid %5, Ferulic Acid %5"
        },
-       "image": "cat-peel-psf"
+       "image": "dr-peel-psf"
       },
       {
        "name": "[ S.A.S ] Peel",
@@ -2220,7 +2237,7 @@
         "label": "Aktif Asitler",
         "value": "Shikimic Acid %10, Azelaic Acid %12, Salicylic Acid %2"
        },
-       "image": "cat-peel-sas"
+       "image": "dr-peel-sas"
       }
      ]
     },
@@ -2280,8 +2297,12 @@
    "tint": "#f4ece4",
    "hero": "peel-home",
    "card": "peel-case",
-   "wide": "peel-booster",
-   "kind": "collection"
+   "wide": "dr-peel-kit",
+   "kind": "collection",
+   "vista": "dr-sahne-peeling",
+   "gallery": [
+    "dr-peel-ikili"
+   ]
   },
   {
    "title": "Algae Peel-Off Maske Koleksiyonu",
@@ -2314,7 +2335,7 @@
         "label": "İçerik",
         "value": "Altın, Mineraller"
        },
-       "image": "cat-mask-gold"
+       "image": "dr-maske-gold"
       },
       {
        "name": "Reaffirming Mask 2020",
@@ -2326,7 +2347,7 @@
         "label": "İçerik",
         "value": "Amino Acids, Trace Elements, Aloin"
        },
-       "image": "cat-mask-reaffirming"
+       "image": "dr-maske-reaffirming"
       },
       {
        "name": "Vitamin Vegetable Mask",
@@ -2338,7 +2359,7 @@
         "label": "İçerik",
         "value": "Vitamin C, Dill"
        },
-       "image": "cat-mask-vitamin"
+       "image": "dr-maske-vitamin"
       },
       {
        "name": "Sensitive Mask",
@@ -2350,7 +2371,7 @@
         "label": "İçerik",
         "value": "Oat, Violet Extract"
        },
-       "image": "cat-mask-sensitive"
+       "image": "dr-maske-sensitive"
       },
       {
        "name": "Novanew Mask 2045",
@@ -2362,7 +2383,7 @@
         "label": "İçerik",
         "value": "Glucose"
        },
-       "image": "cat-mask-novanew"
+       "image": "dr-maske-novanew"
       },
       {
        "name": "RGnerin Mask 2055",
@@ -2374,7 +2395,7 @@
         "label": "İçerik",
         "value": "Aloe Vera, Flaxseed"
        },
-       "image": "cat-mask-rgnerin"
+       "image": "dr-maske-rgnerin"
       },
       {
        "name": "Re6tense Mask 2060",
@@ -2386,7 +2407,7 @@
         "label": "İçerik",
         "value": "Kiwi, Poppy Seed"
        },
-       "image": "cat-mask-re6tense"
+       "image": "dr-maske-re6tense"
       },
       {
        "name": "Goji Mask 2070",
@@ -2398,7 +2419,7 @@
         "label": "İçerik",
         "value": "Goji Berry, Quinoa Seed"
        },
-       "image": "cat-mask-goji"
+       "image": "dr-maske-goji"
       },
       {
        "name": "Green Mask 2025",
@@ -2410,7 +2431,7 @@
         "label": "İçerik",
         "value": "Mint"
        },
-       "image": "cat-mask-green"
+       "image": "dr-maske-green"
       }
      ]
     },
@@ -2434,7 +2455,7 @@
    "accent": "#6f8f7a",
    "tint": "#ecf2ee",
    "hero": "mask-still",
-   "card": "gold-mask-model",
+   "card": "dr-maske-gold",
    "wide": "mask-banner",
    "kind": "collection"
   },
@@ -2560,28 +2581,28 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Age Defense Anti-aging 360° Cream",
      "desc": "Cilt bariyerini destekleyen, 360° yaşlanma karşıtı bakım kremi.",
      "kind": "Kremler",
      "collection": "age-defense-treatment",
-     "image": "hq-agedef"
+     "image": "dr-agedef"
     },
     {
      "name": "Marine Plasma Fresh Serum 50 ml",
      "desc": "Cilde yoğun nem desteği sağlayarak daha taze, canlı ve pürüzsüz bir görünüm kazandırmaya yardımcı serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "marine-fresh"
+     "image": "dr-ocean-fresh"
     },
     {
      "name": "Marine Plasma Rich Serum 50 ml",
      "desc": "Kuru ve nemsiz ciltlerde dolgunluk, konfor ve yoğun nem desteği sunan zengin bakım serumu.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "hq-marine-rich"
+     "image": "dr-ocean-rich"
     },
     {
      "name": "Hydro Firming Cream 50 ml",
@@ -2602,14 +2623,14 @@
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     },
     {
      "name": "Eye Contour Anti-wrinkle",
      "desc": "Göz çevresindeki kırışıklık ve ince çizgi görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     }
    ],
    "extra": {
@@ -2648,7 +2669,7 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Q10 Rescue Intensive Nutri Cream",
@@ -2662,14 +2683,14 @@
      "desc": "Cilde yoğun nem desteği sağlayarak daha taze, canlı ve pürüzsüz bir görünüm kazandırmaya yardımcı serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "marine-fresh"
+     "image": "dr-ocean-fresh"
     },
     {
      "name": "Marine Plasma Rich Serum 50 ml",
      "desc": "Kuru ve nemsiz ciltlerde dolgunluk, konfor ve yoğun nem desteği sunan zengin bakım serumu.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "hq-marine-rich"
+     "image": "dr-ocean-rich"
     },
     {
      "name": "Hydro Firming Cream 50 ml",
@@ -2690,14 +2711,14 @@
      "desc": "Cilt bariyerini destekleyen, 360° yaşlanma karşıtı bakım kremi.",
      "kind": "Kremler",
      "collection": "age-defense-treatment",
-     "image": "hq-agedef"
+     "image": "dr-agedef"
     },
     {
      "name": "Eye Contour Anti-wrinkle",
      "desc": "Göz çevresindeki kırışıklık ve ince çizgi görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     }
    ],
    "extra": {
@@ -2732,7 +2753,7 @@
      "desc": "Yağlı, karma ve problemli ciltlerde sebum dengesini destekleyen arındırıcı yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-detox-cleanser"
+     "image": "dr-detox"
     },
     {
      "name": "Shine Stop Hydro Sebo-regulating Gel-Cream",
@@ -2753,7 +2774,7 @@
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     }
    ],
    "extra": {
@@ -2788,21 +2809,21 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Marine Plasma Fresh Serum",
      "desc": "Cilde nem desteği sağlayarak daha canlı ve taze görünmesine yardımcı serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "marine-fresh"
+     "image": "dr-ocean-fresh"
     },
     {
      "name": "Pure Oxygen Oxygenating Serum",
      "desc": "Cildin daha ferah, canlı ve nemli görünmesine yardımcı oksijen destekli serum.",
      "kind": "Serumlar",
      "collection": "purifying-beautyplan-treatment",
-     "image": "ct-oxy-serum"
+     "image": "dr-oxy-serum"
     },
     {
      "name": "Hydra Lifting Hydro Firming Cream",
@@ -2816,14 +2837,14 @@
      "desc": "Cildin nem dengesini destekleyen hafif dokulu günlük bakım kremi.",
      "kind": "Kremler",
      "collection": "goji-treatment",
-     "image": "ct-goji-hydro"
+     "image": "dr-goji-hydro"
     },
     {
      "name": "Eye Contour Anti-puffiness & Dark Circles",
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     }
    ],
    "extra": {
@@ -2858,28 +2879,28 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Age Defense Anti-aging 360° Cream",
      "desc": "Cilt bariyerini destekleyen, 360° yaşlanma karşıtı bakım kremi.",
      "kind": "Kremler",
      "collection": "age-defense-treatment",
-     "image": "hq-agedef"
+     "image": "dr-agedef"
     },
     {
      "name": "Marine Plasma Fresh Serum 50 ml",
      "desc": "Cilde yoğun nem desteği sağlayarak daha taze, canlı ve pürüzsüz bir görünüm kazandırmaya yardımcı serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "marine-fresh"
+     "image": "dr-ocean-fresh"
     },
     {
      "name": "Marine Plasma Rich Serum 50 ml",
      "desc": "Kuru ve nemsiz ciltlerde dolgunluk, konfor ve yoğun nem desteği sunan zengin bakım serumu.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "hq-marine-rich"
+     "image": "dr-ocean-rich"
     },
     {
      "name": "Hydro Firming Cream 50 ml",
@@ -2900,14 +2921,14 @@
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     },
     {
      "name": "Eye Contour Anti-wrinkle",
      "desc": "Göz çevresindeki kırışıklık ve ince çizgi görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     }
    ],
    "extra": {
@@ -2950,7 +2971,7 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Golden Age Intense Serum 50 ml",
@@ -2964,7 +2985,7 @@
      "desc": "İnce çizgi ve kırışıklık görünümünü azaltmaya yardımcı nemlendirici bakım kremi.",
      "kind": "Kremler",
      "collection": "rgnerin-treatment",
-     "image": "hq-rg-hydronutri"
+     "image": "dr-rg-hydronutri"
     },
     {
      "name": "Golden Age Intense Cream",
@@ -2992,28 +3013,28 @@
      "desc": "Göz çevresinde lifting, aydınlık ve dinlenmiş görünüm desteği sunan bakım ürünü.",
      "kind": "Göz Çevresi",
      "collection": "golden-age-intense-treatment",
-     "image": "cat-p-golden-0"
+     "image": "dr-golden-eye"
     },
     {
      "name": "Golden Age Intense Ampoule 10 × 5 ml",
      "desc": "Cilde yoğun bakım desteği sağlayarak daha canlı, yenilenmiş ve ışıltılı bir görünüm kazandırmaya yardımcı ampul.",
      "kind": "Kremler",
      "collection": "golden-age-intense-treatment",
-     "image": "cat-p-golden-1"
+     "image": "dr-golden-ampul"
     },
     {
      "name": "Eye Contour Anti-puffiness & Dark Circles",
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     },
     {
      "name": "Eye Contour Anti-wrinkle",
      "desc": "Göz çevresindeki kırışıklık ve ince çizgi görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     }
    ],
    "extra": {
@@ -3048,7 +3069,7 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Shine Stop Hydro Sebo-regulating Gel-Cream",
@@ -3112,35 +3133,35 @@
      "desc": "3’ü 1 arada yüz temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Lightening Clarifying Concentrated Serum",
      "desc": "Leke görünümü ve ton eşitsizliğine karşı daha aydınlık cilt görünümünü destekleyen yoğun serum.",
      "kind": "Serumlar",
      "collection": "advanced-nacar-treatment",
-     "image": "serum-lightening"
+     "image": "dr-light-serum"
     },
     {
      "name": "Lightening Clarifying Anti-aging Cream SPF 50",
      "desc": "Cilt tonunu eşitlemeye ve leke görünümünü azaltmaya yardımcı SPF 50 içeren gündüz bakım kremi.",
      "kind": "Kremler",
      "collection": "advanced-nacar-treatment",
-     "image": "ct-clar-cream"
+     "image": "dr-light-spf"
     },
     {
      "name": "Eye Contour Anti-puffiness & Dark Circles",
      "desc": "Göz altı şişliği ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     },
     {
      "name": "Eye Contour Anti-wrinkle",
      "desc": "Göz çevresindeki kırışıklık ve ince çizgi görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     }
    ],
    "extra": {
@@ -3189,21 +3210,21 @@
      "desc": "Göz çevresindeki ince çizgi ve kırışıklık görünümünü azaltmaya yardımcı bakım kremi.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-correct"
+     "image": "dr-eye-perfect"
     },
     {
      "name": "Eye Contour Anti-puffiness & Dark Circles 15 ml",
      "desc": "Göz altı torbaları, şişlik ve koyu halka görünümünü azaltmaya yardımcı göz çevresi bakımı.",
      "kind": "Göz Çevresi",
      "collection": "eye-perfection-beautyplan-treatment",
-     "image": "hq-eye-perfect"
+     "image": "dr-eye-correct"
     },
     {
      "name": "Golden Age Intense Eye Contour 15 ml",
      "desc": "Göz çevresinde lifting, aydınlık ve dinlenmiş görünüm desteği sunar.",
      "kind": "Göz Çevresi",
      "collection": "golden-age-intense-treatment",
-     "image": "cat-p-golden-0"
+     "image": "dr-golden-eye"
     },
     {
      "name": "Eye Perfection Massage Glasses / Masaj Gözlüğü",
@@ -3228,14 +3249,14 @@
      "desc": "Cildin nem dengesini destekleyen, hafif dokulu günlük nemlendirici bakım kremi.",
      "kind": "Kremler",
      "collection": "goji-treatment",
-     "image": "ct-goji-hydro"
+     "image": "dr-goji-hydro"
     },
     {
      "name": "RGnerin Hydro-Nutri Wrinkle Cream 50 ml",
      "desc": "İnce çizgi görünümünü azaltmaya ve cilde nem desteği sağlamaya yardımcı bakım kremi.",
      "kind": "Kremler",
      "collection": "rgnerin-treatment",
-     "image": "hq-rg-hydronutri"
+     "image": "dr-rg-hydronutri"
     },
     {
      "name": "Hydra Firming Cream 50 ml",
@@ -3263,14 +3284,14 @@
      "desc": "Cilde ferahlık, nem ve daha canlı bir görünüm kazandırmaya yardımcı hafif bakım kremi.",
      "kind": "Kremler",
      "collection": "purifying-beautyplan-treatment",
-     "image": "ct-oxy-moist"
+     "image": "dr-oxy-hydro"
     },
     {
      "name": "Age Defense Cream 50 ml",
      "desc": "Cilt bariyerini destekleyen, yaşlanma belirtilerine karşı günlük bakım kremi.",
      "kind": "Kremler",
      "collection": "age-defense-treatment",
-     "image": "hq-agedef"
+     "image": "dr-agedef"
     },
     {
      "name": "Sensations Hydro Revitalizing Cream",
@@ -3291,7 +3312,7 @@
      "desc": "Cildin daha pürüzsüz, sıkı ve canlı görünmesine yardımcı yoğun bakım kremi.",
      "kind": "Kremler",
      "collection": "infinity-treatment",
-     "image": "infinity-cream"
+     "image": "dr-infinity"
     }
    ],
    "extra": null,
@@ -3316,14 +3337,14 @@
      "desc": "Kuru ciltlerde nem ve besleyici bakım desteği sağlayan zengin dokulu krem.",
      "kind": "Kremler",
      "collection": "goji-treatment",
-     "image": "ct-goji-nutri"
+     "image": "dr-goji-nutri"
     },
     {
      "name": "RGnerin Nutri+ Rich Wrinkle Cream 50 ml",
      "desc": "Kuru ve çok kuru ciltlerde kırışıklık görünümünü azaltmaya ve cilde yoğun konfor sağlamaya yardımcı bakım kremi.",
      "kind": "Kremler",
      "collection": "rgnerin-treatment",
-     "image": "hq-rg-nutri"
+     "image": "dr-rg-nutri"
     },
     {
      "name": "Q10 Rescue Intensive Nutri Cream 50 ml",
@@ -3337,14 +3358,14 @@
      "desc": "Kuru ciltlere besleyici bakım, nem ve daha canlı bir görünüm kazandırmaya yardımcı krem.",
      "kind": "Kremler",
      "collection": "purifying-beautyplan-treatment",
-     "image": "ct-oxy-nour"
+     "image": "dr-oxy-hydronutri"
     },
     {
      "name": "Renewal Night Cream 30 ml",
      "desc": "Gece bakımına uygun, cildin yenilenmiş, dinlenmiş ve daha pürüzsüz görünmesini destekleyen bakım kremi.",
      "kind": "Kremler",
      "collection": "retinol-proage-treatment",
-     "image": "cat-p-retinol-20"
+     "image": "dr-retinol-gece"
     }
    ],
    "extra": null,
@@ -3362,14 +3383,14 @@
      "desc": "Cildi temizlemeye, tonik etkisi sağlamaya ve makyaj kalıntılarını arındırmaya yardımcı çok fonksiyonlu temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-deep-cleanser"
+     "image": "dr-deep"
     },
     {
      "name": "Detox Cleanser",
      "desc": "Yağlı, karma ve problemli ciltlerde sebum dengesini destekleyen arındırıcı temizleyici.",
      "kind": "Temizleyiciler",
      "collection": "temizleme-serisi",
-     "image": "cat-detox-cleanser"
+     "image": "dr-detox"
     }
    ],
    "extra": null,
@@ -3387,42 +3408,42 @@
      "desc": "Cildin daha dengeli, canlı ve enerjik görünmesine yardımcı antioksidan bakım serumu.",
      "kind": "Serumlar",
      "collection": "goji-treatment",
-     "image": "ct-goji-serum"
+     "image": "dr-goji-serum"
     },
     {
      "name": "Marine Plasma Fresh Serum 50 ml",
      "desc": "Cilde yoğun nem desteği sağlayarak daha canlı ve taze görünmesine yardımcı serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "marine-fresh"
+     "image": "dr-ocean-fresh"
     },
     {
      "name": "Marine Plasma Rich Serum 50 ml",
      "desc": "Kuru ve nemsiz ciltlerde dolgunluk, konfor ve yoğun nem görünümü sağlayan serum.",
      "kind": "Serumlar",
      "collection": "ocean-miracle-treatment",
-     "image": "hq-marine-rich"
+     "image": "dr-ocean-rich"
     },
     {
      "name": "Oxygenating Serum 50 ml",
      "desc": "Cildin daha ferah, canlı ve nemli görünmesine yardımcı oksijen destekli serum.",
      "kind": "Serumlar",
      "collection": "purifying-beautyplan-treatment",
-     "image": "ct-oxy-serum"
+     "image": "dr-oxy-serum"
     },
     {
      "name": "RGnerin Wrinkle Serum 50 ml",
      "desc": "İnce çizgi ve kırışıklık görünümünü azaltmaya yardımcı yoğun bakım serumu.",
      "kind": "Serumlar",
      "collection": "rgnerin-treatment",
-     "image": "rgnerin-serum"
+     "image": "dr-rg-serum"
     },
     {
      "name": "Clarifying Concentrated Serum 30 ml",
      "desc": "Leke görünümü ve ton eşitsizliğine karşı daha aydınlık cilt görünümünü destekleyen serum.",
      "kind": "Serumlar",
      "collection": "advanced-nacar-treatment",
-     "image": "serum-lightening"
+     "image": "dr-light-serum"
     },
     {
      "name": "Golden Age Intense Serum 50 ml",
@@ -3436,14 +3457,14 @@
      "desc": "Cildin daha sıkı, dolgun ve toparlanmış görünmesini destekleyen yoğun bakım konsantresi.",
      "kind": "Serumlar",
      "collection": "super-konsantre-serumlar",
-     "image": "hq-powerlift"
+     "image": "dr-powerlift"
     },
     {
      "name": "Rose D-Tox Super Concentrate 30 ml",
      "desc": "Cildi arındırmaya ve enerji kazandırmaya yardımcı yenileyici süper konsantre serum.",
      "kind": "Serumlar",
      "collection": "super-konsantre-serumlar",
-     "image": "hq-rosedtox"
+     "image": "dr-rosedtox"
     }
    ],
    "extra": null,
@@ -3650,7 +3671,7 @@
      "collection": "golden-age-intense-treatment"
     }
    ],
-   "image": "ing-golden-age-intense-treatment-0"
+   "image": "dr-ing-ekzozom"
   },
   {
    "name": "Pure Retinol",

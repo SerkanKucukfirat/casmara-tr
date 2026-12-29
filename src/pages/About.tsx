@@ -5,7 +5,7 @@ import { useReveal } from '../components/motion'
 import { Years } from '../components/scenes'
 import { Ask, Facts, Lit, Stage, useScene } from '../components/stage'
 
-const PICS = ['golden-lab', 'gold-mask-model', 'golden-still', 'vid-lineup']
+const PICS = ['golden-lab', 'dr-maske-gold', 'golden-still', 'vid-lineup']
 const FACTS = [
   { title: '1974', text: 'Valencia, İspanya' },
   { title: '80+', text: 'ülkede varlık' },
@@ -50,7 +50,7 @@ export default function About() {
   )
   return (
     <div ref={page} className="inner">
-      <Stage crumbs={[{ label: 'Kurumsal' }, { label: 'Hakkımızda' }]} lines={['50 yılı aşkın', 'kozmetik inovasyonu']} scene={{ hue: 'jel', image: 'hero-pink', fit: 'cover', pos: '20% 40%' }} />
+      <Stage crumbs={[{ label: 'Kurumsal' }, { label: 'Hakkımızda' }]} lines={['50 yılı aşkın', 'kozmetik inovasyonu']} scene={{ hue: 'jel', image: 'dr-model', fit: 'cover', pos: '20% 40%' }} />
       <section className="say">
         <div className="wrap">
           <Lit text={about.intro} />

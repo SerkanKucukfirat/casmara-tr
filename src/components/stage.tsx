@@ -284,7 +284,8 @@ export function RollIndex({ title, text, crumbs, items }: { title: string; text:
 }
 
 // Steps of a treatment: the figure rolls over and the picture stays until the mask goes on.
-export function Phases({ title, steps, hue, image, mask }: { title: string; steps: { title: string; desc?: string }[]; hue: Hue; image: string; mask?: { image: string; at: number } }) {
+// `shots`: one product picture per step, for treatments that are made of single bottles instead of a kit.
+export function Phases({ title, steps, hue, image, mask, shots }: { title: string; steps: { title: string; desc?: string }[]; hue: Hue; image: string; mask?: { image: string; at: number }; shots?: { image: string; photo?: boolean }[] }) {
   const ref = useRef<HTMLElement>(null)
   const [at, setAt] = useState(0)
   useScene(ref, el => {
@@ -318,7 +319,11 @@ export function Phases({ title, steps, hue, image, mask }: { title: string; step
             ))}
           </ol>
           <div className="ph-pic" aria-hidden>
-            <img src={img(image)} alt="" loading="lazy" className={masked ? '' : 'on'} />
+            {shots ? (
+              shots.map((s, i) => <img key={i} src={img(s.image)} alt="" loading="lazy" className={`${s.photo ? '' : 'shot'} ${i === at ? 'on' : ''}`} />)
+            ) : (
+              <img src={img(image)} alt="" loading="lazy" className={masked ? '' : 'on'} />
+            )}
             {mask && <img src={img(mask.image)} alt="" loading="lazy" className={masked ? 'on' : ''} />}
           </div>
           <div className="yr-dots" aria-hidden>
@@ -327,6 +332,27 @@ export function Phases({ title, steps, hue, image, mask }: { title: string; step
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// The boxed treatment in its own landscape, edge to edge; phones get the close crop.
+export function Vista({ wide, close, title, text }: { wide: string; close: string; title: string; text: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useScene(ref, el => {
+    gsap.fromTo('.vs img', { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    gsap.fromTo('.vs-copy > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: el, start: 'top 55%' } })
+  })
+  return (
+    <section className="vista" ref={ref}>
+      <picture className="vs">
+        <source media="(max-width: 760px)" srcSet={img(close)} />
+        <img src={img(wide)} alt={title} loading="lazy" />
+      </picture>
+      <div className="wrap vs-copy">
+        <h2>{title}</h2>
+        <p>{text}</p>
       </div>
     </section>
   )

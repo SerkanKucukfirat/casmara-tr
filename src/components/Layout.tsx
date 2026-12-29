@@ -164,7 +164,7 @@ function Header() {
                 ))}
               </div>
               <Link to="/cilt-endiseleri" className="mega-card tall">
-                <img src={img('hero-pink')} alt="" />
+                <img src={img('dr-model')} alt="" />
                 <span>Cildinize uygun bakımı keşfedin</span>
               </Link>
             </div>
