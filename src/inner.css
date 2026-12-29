@@ -619,6 +619,10 @@
   height: 100%;
   object-fit: cover;
 }
+.gl.adet4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
 .gl .whole img {
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -1191,6 +1195,9 @@ h2 + .bl {
   }
   .gl {
     flex-direction: column;
+  }
+  .gl.adet4 {
+    grid-template-columns: 1fr;
   }
   .gl span {
     flex: none;

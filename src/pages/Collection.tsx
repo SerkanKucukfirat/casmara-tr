@@ -64,7 +64,7 @@ const GALLERY: Record<string, [name: string, ratio: number, edge?: boolean][]> =
   'q10-rescue-nutri-treatment': [['q10-banner', 1600 / 500]],
   'temizleme-serisi': [['dr-deep-500', 1], ['dr-three-500', 1], ['dr-oksijen-150', 1]],
   'profesyonel-kimyasal-peeling': [['dr-peel-ikili', 2400 / 988]],
-  'algae-peel-off-maske-koleksiyonu': [['ge-vitamin', 1592 / 654, true]],
+  'algae-peel-off-maske-koleksiyonu': ['ge-vitamin', 'ge-sensitive', 'ge-novanew', 'ge-greentea'].map(n => [n, 1660 / 730, true]),
 }
 
 function Gallery({ slug }: { slug: string }) {
