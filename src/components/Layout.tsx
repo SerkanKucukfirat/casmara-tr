@@ -3,7 +3,7 @@ import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CONTACT, HEOCADEMY_URL, collections, img, nav, policies } from '../content'
+import { CAREER_URL, CONTACT, HEOCADEMY_URL, collections, img, nav, policies } from '../content'
 import { openCookieSettings } from '../consent'
 import CookieConsent from './CookieConsent'
 import { reduced } from './motion'
@@ -216,6 +216,9 @@ function Header() {
           <MobileGroup title="Kurumsal" to="/hakkimizda" links={nav.corporate} />
           <Heocademy />
           <div className="drawer-foot">
+            <a href={CAREER_URL} target="_blank" rel="noreferrer">
+              Kariyer
+            </a>
             <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </div>
@@ -366,6 +369,9 @@ function Footer() {
           <a href={HEOCADEMY_URL} target="_blank" rel="noreferrer">
             Heocademy
           </a>
+          <a href={CAREER_URL} target="_blank" rel="noreferrer">
+            Kariyer
+          </a>
           {policies.map(p => (
             <Link key={p.slug} to={`/politikalar/${p.slug}`}>
               {p.title}
@@ -391,6 +397,26 @@ function Footer() {
   )
 }
 
+// Fixed in the corner of every page; shrinks to its icon once the page is scrolled
+function CareerButton() {
+  const [small, setSmall] = useState(false)
+  useEffect(() => {
+    const on = () => setSmall(window.scrollY > 240)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  return (
+    <a className={`career-float ${small ? 'is-small' : ''}`} href={CAREER_URL} target="_blank" rel="noreferrer" aria-label="Kariyer: açık pozisyonlar (Kariyer.net)">
+      <span className="career-label">Kariyer</span>
+      <svg viewBox="0 0 24 24" aria-hidden>
+        <rect x="3" y="7.5" width="18" height="12" rx="2.2" />
+        <path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5c5.5 2.7 12.5 2.7 18 0M12 13.2v2" />
+      </svg>
+    </a>
+  )
+}
+
 export default function Layout() {
   const curtain = useRef<HTMLDivElement>(null)
   useSmoothScroll()
@@ -405,6 +431,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CareerButton />
       <CookieConsent />
     </>
   )

@@ -76,6 +76,8 @@ export const ingredientImage = (c: Collection, i: number) => {
 }
 
 // Casmara courses on the Slimwell Group training platform
+// The company's page on Kariyer.net, with its open positions
+export const CAREER_URL = 'https://www.kariyer.net/firma-profil/slimwell-group-a-s-171009-182553'
 export const HEOCADEMY_URL = 'https://slimwell.heocademy.com/kategori/14-slimwell-group--casmara-'
 
 export const CONTACT = {

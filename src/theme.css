@@ -546,3 +546,102 @@ html.locked .ck {
   min-width: 0;
   max-width: 100%;
 }
+
+/* ---------- career button ---------- */
+.career-float {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  /* clear of the film link at the bottom right of the home page */
+  bottom: calc(110px + env(safe-area-inset-bottom));
+  z-index: 79;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 11px 0 20px;
+  border-radius: 24px;
+  border: 1px solid var(--rose);
+  background: #fffafb;
+  color: var(--plum);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(66, 9, 29, 0.2);
+  transition:
+    padding 0.5s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.career-float svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+.career-label {
+  max-width: 90px;
+  margin-right: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.5s var(--ease),
+    margin 0.5s var(--ease),
+    opacity 0.3s;
+}
+.career-float.is-small:not(:hover, :focus-visible) {
+  padding-left: 11px;
+}
+.career-float.is-small:not(:hover, :focus-visible) .career-label {
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+.career-float:hover,
+.career-float:focus-visible {
+  background: var(--plum);
+  color: #fffafb;
+}
+.career-float:hover svg,
+.career-float:focus-visible svg {
+  stroke: #fffafb;
+}
+.career-float:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .career-float {
+    right: 16px;
+    bottom: calc(108px + env(safe-area-inset-bottom));
+    height: 44px;
+    padding: 0 10px;
+  }
+  /* phones: icon only, so it stays clear of the text; the word is in the menu and the footer */
+  .career-label {
+    display: none;
+  }
+  .career-float svg {
+    width: 22px;
+    height: 22px;
+  }
+  .career-float.is-small:not(:hover, :focus-visible) {
+    padding-left: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-float,
+  .career-float * {
+    transition: none;
+  }
+}
+html.locked .career-float {
+  visibility: hidden;
+}
+@media (max-width: 900px) {
+  .ck-open .career-float {
+    display: none;
+  }
+}
