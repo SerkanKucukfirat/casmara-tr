@@ -54,7 +54,8 @@ function Effects({ title, items, hue }: { title: string; items: { title: string;
 // Photographs of the range drift sideways against the scroll.
 // Every picture keeps its own proportions, so nothing is cut off: the row shares its width by them.
 // Pack shots on white (dr-) stand whole on the tint of the page.
-const GALLERY: Record<string, [name: string, ratio: number][]> = {
+// `edge`: something reaches the sides of the picture, so phones keep its full width too.
+const GALLERY: Record<string, [name: string, ratio: number, edge?: boolean][]> = {
   'golden-age-intense-treatment': [['golden-still', 882 / 1300], ['dr-golden-uclu', 1], ['golden-lab', 640 / 1140]],
   'infinity-treatment': [['ge-infinity', 2400 / 988]],
   'goji-treatment': [['ge-goji', 2400 / 988]],
@@ -63,7 +64,7 @@ const GALLERY: Record<string, [name: string, ratio: number][]> = {
   'q10-rescue-nutri-treatment': [['q10-banner', 1600 / 500]],
   'temizleme-serisi': [['dr-deep-500', 1], ['dr-three-500', 1], ['dr-oksijen-150', 1]],
   'profesyonel-kimyasal-peeling': [['dr-peel-ikili', 2400 / 988]],
-  'algae-peel-off-maske-koleksiyonu': [['mask-banner', 1600 / 500]],
+  'algae-peel-off-maske-koleksiyonu': [['ge-vitamin', 1592 / 654, true]],
 }
 
 function Gallery({ slug }: { slug: string }) {
@@ -77,8 +78,8 @@ function Gallery({ slug }: { slug: string }) {
   if (!pics) return null
   return (
     <section className={`gl adet${pics.length}`} ref={ref}>
-      {pics.map(([p, ratio]) => (
-        <span key={p} className={p.startsWith('dr-') ? 'whole' : undefined} style={{ '--r': ratio } as CSSProperties}>
+      {pics.map(([p, ratio, edge]) => (
+        <span key={p} className={p.startsWith('dr-') ? 'whole' : edge ? 'edge' : undefined} style={{ '--r': ratio } as CSSProperties}>
           <img src={img(p)} alt="" loading="lazy" />
         </span>
       ))}

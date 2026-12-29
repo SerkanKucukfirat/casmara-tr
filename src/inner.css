@@ -1197,7 +1197,7 @@ h2 + .bl {
     width: 100%;
   }
   /* the wide scenes keep their products in the middle, so a phone may drop the empty sides */
-  .gl.adet1 span {
+  .gl.adet1 span:not(.edge) {
     aspect-ratio: min(var(--r), 1.6);
   }
   .nx-in {
