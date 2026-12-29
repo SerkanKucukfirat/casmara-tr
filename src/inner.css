@@ -690,11 +690,17 @@
 }
 .nx-in {
   position: relative;
-  min-height: clamp(320px, 38vw, 560px);
+  /* the bubble stands whole inside the band, with air above and below */
+  --b: clamp(280px, 36vw, 576px);
+  min-height: calc(var(--b) + clamp(56px, 6vw, 96px));
   display: grid;
   align-content: center;
   justify-items: start;
   gap: 1.8rem;
+}
+/* the name keeps clear of the bubble */
+.nx-go {
+  max-width: calc(100% - var(--b) - 1.5rem);
 }
 .nx-go > span:first-child {
   display: block;
@@ -706,7 +712,7 @@
   z-index: 1;
   display: block;
   max-width: 7.5em;
-  font: 300 clamp(3rem, 8.4vw, 8.6rem) / 1 var(--serif);
+  font: 300 clamp(3rem, 7vw, 7rem) / 1 var(--serif);
   letter-spacing: -0.035em;
   text-wrap: balance;
   transition: translate 0.9s var(--ease);
@@ -717,8 +723,8 @@
 .nx-pic {
   position: absolute;
   right: var(--pad);
-  top: 12%;
-  width: min(42vw, 620px);
+  top: calc(50% - var(--b) / 2);
+  width: var(--b);
 }
 .nx-pic .bb {
   transition: scale 1s var(--ease);
@@ -1211,21 +1217,24 @@ h2 + .bl {
     aspect-ratio: min(var(--r), 1.6);
   }
   .nx-in {
-    min-height: 128vw;
-    align-content: start;
+    min-height: 0;
     padding-top: 60px;
     padding-bottom: 40px;
-    grid-template-rows: 1fr auto;
+  }
+  .nx-go {
+    max-width: none;
+    width: 100%;
   }
   .nx-go strong {
     font-size: clamp(3rem, 14vw, 7rem);
   }
   .nx-pic {
-    width: 82vw;
-    left: 9vw;
+    position: relative;
+    display: block;
     right: auto;
     top: auto;
-    bottom: 74px;
+    width: min(82vw, 520px);
+    margin: 1.6rem auto 0.6rem;
   }
   /* the bubble stays on a band at the top, the names pass beneath it */
   .rl-pic {

@@ -387,7 +387,7 @@ export function Ask({ title, text, button, subject, hue }: { title: string; text
 export function Next({ to, label, title, scene, all }: { to: string; label: string; title: string; scene: Scene; all: { to: string; label: string } }) {
   const ref = useRef<HTMLElement>(null)
   useScene(ref, el => {
-    gsap.fromTo('.nx-pic', { yPercent: 34, rotation: 10 }, { yPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } })
+    gsap.fromTo('.nx-pic', { scale: 0.78, rotation: 10 }, { scale: 1, rotation: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } })
     return turn(el, pictures(el), bubbleKind)
   })
   return (

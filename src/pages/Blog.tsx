@@ -9,7 +9,7 @@ import NotFound from './NotFound'
 const LOOKS: Record<string, { lines: [string, string]; image: string }> = {
   'casmaranin-tarihcesi': { lines: ['İspanya’dan dünyaya', 'uzanan yolculuk'], image: 'golden-still' },
   'casmara-teknolojisi': { lines: ['Casmara', 'teknolojisi'], image: 'ge-lab-kare' },
-  'peel-off-mask-nedir': { lines: ['Peel-off mask', 'nedir?'], image: 'vid-mask' },
+  'peel-off-mask-nedir': { lines: ['Peel-off mask', 'nedir?'], image: 'dr-maske-reaffirming' },
 }
 
 const Cards = ({ list }: { list: Post[] }) => (

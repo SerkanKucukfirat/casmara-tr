@@ -8,7 +8,7 @@ export default function NotFound() {
   }, [])
   return (
     <div className="inner">
-      <Stage crumbs={[{ label: 'Sayfa bulunamadı' }]} lines={['Bu sayfa', 'burada değil']} text="Adres değişmiş olabilir. Aradığınız ürünü koleksiyonlardan bulabilirsiniz." scene={{ hue: 'jel', image: 'vid-mask', fit: 'cover' }}>
+      <Stage crumbs={[{ label: 'Sayfa bulunamadı' }]} lines={['Bu sayfa', 'burada değil']} text="Adres değişmiş olabilir. Aradığınız ürünü koleksiyonlardan bulabilirsiniz." scene={{ hue: 'jel', image: 'dr-model', fit: 'cover', pos: '50% 4%' }}>
         <Link to="/koleksiyonlar" className="btn">
           Koleksiyonlara gidin
         </Link>

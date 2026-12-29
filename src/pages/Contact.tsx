@@ -22,7 +22,7 @@ export default function Contact() {
         crumbs={[{ label: 'İletişim' }]}
         lines={['Casmara’yı', 'birlikte konuşalım']}
         text="Kabin protokolleri, eğitimler, bayilik ve ürünler hakkında bilgi almak için formu doldurun; ekibimiz en kısa sürede size dönsün."
-        scene={{ hue: 'jel', image: 'hero-poster', fit: 'cover', pos: '50% 50%' }}
+        scene={{ hue: 'jel', image: 'dr-model', fit: 'cover', pos: '50% 4%' }}
       />
       <section className="section">
         <div className="wrap contact">
