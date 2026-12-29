@@ -8,7 +8,7 @@ import NotFound from './NotFound'
 // Where a long headline breaks on the first screen, and the picture that goes with it.
 const LOOKS: Record<string, { lines: [string, string]; image: string }> = {
   'casmaranin-tarihcesi': { lines: ['İspanya’dan dünyaya', 'uzanan yolculuk'], image: 'golden-still' },
-  'casmara-teknolojisi': { lines: ['Casmara', 'teknolojisi'], image: 'golden-lab' },
+  'casmara-teknolojisi': { lines: ['Casmara', 'teknolojisi'], image: 'ge-lab-kare' },
   'peel-off-mask-nedir': { lines: ['Peel-off mask', 'nedir?'], image: 'vid-mask' },
 }
 

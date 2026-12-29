@@ -28,7 +28,7 @@ export function ActiveIndex() {
         crumbs={[{ label: 'Aktif İçerikler' }]}
         lines={['Formüllerin', 'ardındaki bilim']}
         text="Casmara formüllerinde yer alan aktif içerikleri, nasıl çalıştıklarını ve hangi ürünlerde bulunduklarını keşfedin."
-        scene={{ hue: 'jel', image: 'golden-lab', fit: 'cover', pos: '50% 62%' }}
+        scene={{ hue: 'jel', image: 'ge-lab-kare', fit: 'cover', pos: '50% 50%' }}
       />
       <section className="ac">
         <ul className="wrap rv-stagger">

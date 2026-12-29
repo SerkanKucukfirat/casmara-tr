@@ -5,7 +5,8 @@ import { useReveal } from '../components/motion'
 import { Years } from '../components/scenes'
 import { Ask, Facts, Lit, Stage, useScene } from '../components/stage'
 
-const PICS = ['golden-lab', 'dr-maske-gold', 'golden-still', 'ge-golden']
+// ge-lab is a wide scene, the others fill a square
+const PICS = ['ge-lab', 'dr-maske-gold', 'golden-still', 'ge-golden']
 const FACTS = [
   { title: '1974', text: 'Valencia, İspanya' },
   { title: '80+', text: 'ülkede varlık' },
@@ -23,7 +24,7 @@ function Chapter({ title, sub, text, pic }: { title: string; sub: string; text: 
   return (
     <section className="cp" ref={ref}>
       <div className="wrap">
-        <div className="cp-pic">
+        <div className={pic === 'ge-lab' ? 'cp-pic yatay' : 'cp-pic'}>
           <img src={img(pic)} alt="" loading="lazy" />
         </div>
         <div className="cp-copy">
